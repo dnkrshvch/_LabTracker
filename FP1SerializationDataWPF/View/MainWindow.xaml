@@ -1,0 +1,274 @@
+﻿<Window x:Class="FP1SerializationDataWPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:SerializationData"
+        xmlns:viewModels="clr-namespace:FP1SerializationDataWPF.ViewModels"
+        mc:Ignorable="d"
+        Title="Data serialization" Height="900" Width="1000"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F5F5">
+
+    <Window.Resources>
+        <Style x:Key="ModernButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#D8BFD8"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="6"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#D8BFD8"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="#0D47A1"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="ModernTextBoxStyle" TargetType="TextBox">
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="4">
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="5,0"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ModernGroupBoxStyle" TargetType="GroupBox">
+            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="GroupBox">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <Border Grid.Row="0"
+                                    Background="#D8BFD8"
+                                    Padding="10,5"
+                                    CornerRadius="4,4,0,0">
+                                <TextBlock Text="{TemplateBinding Header}"
+                                         Foreground="White"
+                                         FontWeight="SemiBold"/>
+                            </Border>
+
+                            <Border Grid.Row="1"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="0,0,4,4"
+                                    Background="{TemplateBinding Background}">
+                                <ContentPresenter Margin="10"/>
+                            </Border>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Карточка ввода данных -->
+        <Border Grid.Row="0"
+                Background="White"
+                CornerRadius="8"
+                Padding="20"
+                Margin="0,0,0,15">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="15" Opacity="0.2" ShadowDepth="2"/>
+            </Border.Effect>
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Иконка пользователя -->
+                <Border Grid.RowSpan="3"
+                        Grid.Column="0"
+                        Width="60"
+                        Height="60"
+                        Background="#D8BFD8"
+                        CornerRadius="30"
+                        Margin="0,0,20,0">
+                    <TextBlock Text="👤"
+                             FontSize="30"
+                             HorizontalAlignment="Center"
+                             VerticalAlignment="Center"/>
+                </Border>
+
+                <!-- Поля ввода -->
+                <StackPanel Grid.Row="0" Grid.Column="1" Margin="0,0,0,10">
+                    <TextBlock Text="UserName" 
+                             FontSize="12" 
+                             Foreground="#666"
+                             Margin="0,0,0,3"/>
+                    <TextBox Text="{Binding CurrentSession.UserName, UpdateSourceTrigger=PropertyChanged}"
+                             Style="{StaticResource ModernTextBoxStyle}"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="1" Grid.Column="1" Margin="0,0,0,10">
+                    <TextBlock Text="Auth Token" 
+                             FontSize="12" 
+                             Foreground="#666"
+                             Margin="0,0,0,3"/>
+                    <TextBox Text="{Binding CurrentSession.AuthToken, UpdateSourceTrigger=PropertyChanged}"
+                             Style="{StaticResource ModernTextBoxStyle}"/>
+                </StackPanel>
+
+                <CheckBox Grid.Row="2" 
+                         Grid.Column="1"
+                         Content="Admin"
+                         IsChecked="{Binding CurrentSession.IsAdmin}"
+                         FontSize="14"
+                         Foreground="#333"
+                         Margin="0,5,0,0"/>
+            </Grid>
+        </Border>
+
+        <!-- Панель кнопок -->
+        <Border Grid.Row="1"
+                Background="White"
+                CornerRadius="8"
+                Padding="15"
+                Margin="0,0,0,15">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="10" Opacity="0.1" ShadowDepth="1"/>
+            </Border.Effect>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button Content="Binary"
+                        Command="{Binding SaveBinaryCommand}"
+                        Style="{StaticResource ModernButtonStyle}"
+                        Width="120"
+                        Margin="5"/>
+
+                <Button Content="JSON"
+                        Command="{Binding SaveJsonCommand}"
+                        Style="{StaticResource ModernButtonStyle}"
+                        Background="#FFA07A"
+                        Width="120"
+                        Margin="5">
+                </Button>
+
+                <Button Content="Download Binary"
+                        Command="{Binding LoadBinaryCommand}"
+                        Style="{StaticResource ModernButtonStyle}"
+                        Width="140"
+                        Margin="5">
+                </Button>
+
+                <Button Content="Download JSON"
+                        Command="{Binding LoadJsonCommand}"
+                        Style="{StaticResource ModernButtonStyle}"
+                        Background="#FFA07A"
+                        Width="140"
+                        Margin="5">
+                </Button>
+
+                <Button Content="Exit"
+                        Command="{Binding ExitApplicationCommand}"
+                        Style="{StaticResource ModernButtonStyle}"
+                        Background="#FF6347"
+                        Width="140"
+                        Margin="5">
+                </Button>
+            </StackPanel>
+        </Border>
+
+        <!-- Панель результатов -->
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <GroupBox Header="Binary data"
+                     Style="{StaticResource ModernGroupBoxStyle}"
+                     Grid.Column="0">
+                <TextBox Text="{Binding BinaryContent, Mode=OneWay}"
+                         IsReadOnly="True"
+                         FontFamily="Consolas"
+                         FontSize="12"
+                         Background="#1E1E1E"
+                         Foreground="#D4D4D4"
+                         BorderThickness="0"
+                         Padding="10"
+                         VerticalScrollBarVisibility="Auto"
+                         TextWrapping="Wrap"/>
+            </GroupBox>
+
+            <GroupBox Header="JSON data"
+                     Style="{StaticResource ModernGroupBoxStyle}"
+                     Grid.Column="2">
+                <TextBox Text="{Binding JsonContent, Mode=OneWay}"
+                         IsReadOnly="True"
+                         FontFamily="Consolas"
+                         FontSize="12"
+                         Background="#1E1E1E"
+                         Foreground="#D4D4D4"
+                         BorderThickness="0"
+                         Padding="10"
+                         VerticalScrollBarVisibility="Auto"
+                         TextWrapping="Wrap"/>
+            </GroupBox>
+        </Grid>
+
+        <!-- Статус бар -->
+        <Border Grid.Row="2"
+                VerticalAlignment="Bottom"
+                Background="#D8BFD8"
+                CornerRadius="4"
+                Padding="10"
+                Margin="0,10,0,0">
+            <TextBlock Text="{Binding StatusMessage}"
+                     Foreground="White"
+                     FontSize="12"/>
+        </Border>
+    </Grid>
+</Window>

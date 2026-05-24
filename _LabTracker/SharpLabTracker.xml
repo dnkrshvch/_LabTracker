@@ -1,0 +1,258 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>_LabTracker</name>
+    </assembly>
+    <members>
+        <member name="T:_LabTracker.App">
+            <summary>
+            App
+            </summary>
+        </member>
+        <member name="M:_LabTracker.App.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="M:_LabTracker.App.Main">
+            <summary>
+            Application Entry Point.
+            </summary>
+        </member>
+        <member name="T:_LabTracker.Services.IWindowService">
+            <summary>
+            Интерфейс сервиса управления окнами приложения. 
+            Определяет методы для открытия диалоговых окон, отображения сообщений, перехода к лекциям и коду, а также управления жизненным циклом приложения.
+            </summary>
+        </member>
+        <member name="M:_LabTracker.Services.IWindowService.OpenCenteredDialog(System.Windows.Window)">
+            <summary>
+            Открывает окно как модальный диалог, центрируя его относительно главного окна приложения.
+            </summary>
+            <param name="window">Окно, которое необходимо показать.</param>
+        </member>
+        <member name="M:_LabTracker.Services.IWindowService.ShowCode(System.Int32)">
+            <summary>
+             Открывает окно с кодом для указанного задания.
+            </summary>
+            <param name="taskNumber">Номер задания.</param>
+        </member>
+        <member name="M:_LabTracker.Services.IWindowService.ShowLecture(System.Int32)">
+            <summary>
+            Открывает окно лекции по указанному номеру.
+            </summary>
+            <param name="lectureNumber">Номер лекции.</param>
+        </member>
+        <member name="M:_LabTracker.Services.IWindowService.ShowMessage(System.String)">
+            <summary>
+            Показывает окно сообщения с переданным текстом.
+            </summary>
+            <param name="message">Текст сообщения.</param>
+        </member>
+        <member name="M:_LabTracker.Services.IWindowService.ExitApplication">
+            <summary>
+            Завершает работу приложения.
+            </summary>
+        </member>
+        <member name="M:_LabTracker.Services.IWindowService.CloseWindow">
+            <summary>
+            Закрывает текущее активное окно приложения.
+            </summary>
+        </member>
+        <member name="T:_LabTracker.Services.WindowService">
+            Сервис для управления окнами приложения.
+            Отвечает за открытие диалоговых окон, показ сообщений,
+            навигацию к лекциям и коду, а также завершение работы приложения.
+        </member>
+        <member name="M:_LabTracker.Services.WindowService.OpenCenteredDialog(System.Windows.Window)">
+            Открывает окно как модальный диалог, центрируя его относительно главного окна приложения.
+            Экземпляр окна, которое нужно показать.
+        </member>
+        <member name="M:_LabTracker.Services.WindowService.ShowCode(System.Int32)">
+            <summary>
+            Открывает окно с кодом для указанного номера задания.
+            </summary>
+            <param name="taskNumber">Номер задания, код которого нужно показать.</param>
+        </member>
+        <member name="M:_LabTracker.Services.WindowService.ShowMessage(System.String)">
+            <summary>
+            Показывает окно сообщения с указанным текстом.
+            </summary>
+            <param name="message">Текст сообщения</param>
+        </member>
+        <member name="M:_LabTracker.Services.WindowService.ShowLecture(System.Int32)">
+            <summary>
+            Открывает окно лекции по указанному номеру.
+            </summary>
+            <param name="lectureNumber">Номер лекции.</param>
+        </member>
+        <member name="M:_LabTracker.Services.WindowService.ExitApplication">
+            <summary>
+            Завершает работу приложения.
+            </summary>
+        </member>
+        <member name="M:_LabTracker.Services.WindowService.CloseWindow">
+            <summary>
+            Закрывает текущее активное окно приложения.
+            </summary>
+        </member>
+        <member name="T:_LabTracker.ViewModel.ViewModelBase">
+            <summary>
+            Базовый класс для всех ViewModel в приложении.
+            Реализует интерфейс INotifyPropertyChanged и обеспечивает уведомление интерфейса (UI) об изменении свойств.
+            </summary>
+        </member>
+        <member name="E:_LabTracker.ViewModel.ViewModelBase.PropertyChanged">
+            <summary>
+            Событие, которое вызывается при изменении значения свойства.
+            Используется механизмом привязки данных (Data Binding) WPF для автоматического обновления интерфейса.
+            </summary>
+        </member>
+        <member name="M:_LabTracker.ViewModel.ViewModelBase.OnPropertyChanged(System.String)">
+            <summary>
+            Вызывает событие PropertyChanged для уведомления интерфейса о том, что значение свойства было изменено.
+            </summary>
+            <param name="propertyName">Имя свойства. Если параметр не указан, оно автоматически подставляется компилятором через атрибут CallerMemberName.</param>
+        </member>
+        <member name="T:_LabTracker.ViewModel.LectureViewModel">
+            <summary>
+            ViewModel для окна лекции. Отвечает за загрузку PDF-файла лекции и передачу его пути интерфейсу.
+            </summary>
+        </member>
+        <member name="P:_LabTracker.ViewModel.LectureViewModel.LectureNumber">
+            <summary>
+            Номер лекции, для которой необходимо загрузить PDF.
+            </summary>
+        </member>
+        <member name="P:_LabTracker.ViewModel.LectureViewModel.PdfPath">
+            <summary>
+            Путь к PDF-файлу лекции. Используется привязкой данных (Binding) для установки Source в WebView2.
+            </summary>
+        </member>
+        <member name="M:_LabTracker.ViewModel.LectureViewModel.#ctor(System.Int32,_LabTracker.Services.IWindowService)">
+            <summary>
+            Создаёт экземпляр ViewModel лекции и запускает загрузку соответствующего PDF-файла.
+            </summary>
+            <param name="lectureNumber">Номер лекции.</param>
+            <param name="windowService">Сервис управления окнами приложения.</param>
+            <exception cref="T:System.ArgumentNullException">Выбрасывается, если сервис окон не был передан.</exception>
+        </member>
+        <member name="M:_LabTracker.ViewModel.LectureViewModel.LoadLecturePdf">
+            <summary>
+            Загружает PDF-файл лекции из папки проекта. Файл ищется по номеру лекции в имени.
+            Если файл найден, путь передаётся в PdfPath для отображения в интерфейсе.
+            </summary>
+        </member>
+        <member name="T:_LabTracker.ViewModel.RelayCommand">
+            <summary>
+            Реализация команды для паттерна MVVM. 
+            Позволяет связать действие интерфейса (например, нажатие кнопки) с методом во ViewModel.
+            </summary>
+        </member>
+        <member name="F:_LabTracker.ViewModel.RelayCommand._execute">
+            <summary>
+            Делегат, содержащий метод, который будет выполняться при вызове команды.
+            </summary>
+        </member>
+        <member name="F:_LabTracker.ViewModel.RelayCommand._canExecute">
+            <summary>
+            Делегат, определяющий, можно ли выполнить команду в текущий момент.
+            Если не задан, команда считается всегда доступной.
+            </summary>
+        </member>
+        <member name="M:_LabTracker.ViewModel.RelayCommand.#ctor(System.Action{System.Object},System.Func{System.Object,System.Boolean})">
+            <summary>
+            Создаёт новую команду.
+            </summary>
+            <param name="execute">Метод, который будет вызван при выполнении команды.</param>
+            <param name="canExecute">Метод, определяющий, можно ли выполнить команду. Если параметр не передан, команда всегда доступна.</param>
+            <exception cref="T:System.ArgumentNullException">Выбрасывается, если не передан метод выполнения команды.</exception>
+        </member>
+        <member name="M:_LabTracker.ViewModel.RelayCommand.CanExecute(System.Object)">
+            <summary>
+            Определяет, может ли команда быть выполнена.
+            Используется системой привязки WPF для автоматического включения или отключения элементов интерфейса (например, кнопок).
+            </summary>
+            <param name="parameter">Параметр команды.</param>
+            <returns>True, если команда может быть выполнена.</returns>
+        </member>
+        <member name="M:_LabTracker.ViewModel.RelayCommand.Execute(System.Object)">
+            <summary>
+            Выполняет команду.
+            </summary>
+            <param name="parameter">Параметр команды.</param>
+        </member>
+        <member name="E:_LabTracker.ViewModel.RelayCommand.CanExecuteChanged">
+            <summary>
+            Событие, уведомляющее систему WPF о том, что необходимо заново проверить возможность выполнения команды.
+            </summary>
+        </member>
+        <member name="T:_LabTracker.View.CodeWindow">
+            <summary>
+            Создаёт соответствующую ViewModel и передаёт ей номер задания.
+            </summary>
+            <summary>
+            CodeWindow
+            </summary>
+        </member>
+        <member name="M:_LabTracker.View.CodeWindow.#ctor(System.Int32)">
+            <summary>
+            Инициализирует окно просмотра кода.
+            </summary>
+            <param name="taskNumber">Номер задания, код которого необходимо отобразить.</param>
+        </member>
+        <member name="M:_LabTracker.View.CodeWindow.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:_LabTracker.View.LectureWindow">
+            <summary>
+            LectureWindow
+            </summary>
+        </member>
+        <member name="M:_LabTracker.View.LectureWindow.#ctor(System.Int32,_LabTracker.Services.IWindowService)">
+            <summary>
+            Инициализирует окно лекции и создаёт соответствующую ViewModel
+            </summary>
+            <param name="lectureNumber">Номер лекции, для которой необходимо загрузить PDF-файл.</param>
+            <param name="windowService">Сервис управления окнами приложения.</param>
+        </member>
+        <member name="M:_LabTracker.View.LectureWindow.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:_LabTracker.View.MessageView">
+            <summary>
+            MessageView
+            </summary>
+        </member>
+        <member name="M:_LabTracker.View.MessageView.#ctor(System.String)">
+            <summary>
+            Инициализирует окно сообщения и устанавливает текст.
+            </summary>
+            <param name="text">Текст сообщения для отображения.</param>
+        </member>
+        <member name="M:_LabTracker.View.MessageView.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:_LabTracker.MainWindow">
+            <summary>
+            MainWindow
+            </summary>
+        </member>
+        <member name="M:_LabTracker.MainWindow.#ctor">
+            <summary>
+            Создаёт и настраивает главное окно приложения.
+            </summary>
+        </member>
+        <member name="M:_LabTracker.MainWindow.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+    </members>
+</doc>

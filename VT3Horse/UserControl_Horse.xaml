@@ -1,0 +1,31 @@
+﻿<UserControl x:Class="VT4Horse.UserControl_Horse"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:VT4Horse"
+        mc:Ignorable="d"
+        d:DesignHeight="100" d:DesignWidth="100">
+    <Grid x:Name="grid">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="20 px"></RowDefinition>
+            <RowDefinition Height="16 px"></RowDefinition>
+            <RowDefinition></RowDefinition>
+        </Grid.RowDefinitions>
+        <TextBlock Name="Speed" 
+                   FontSize="18" 
+                   Grid.Row="0" 
+                   Visibility="Visible"/>
+        <TextBlock Name="Position" 
+                   FontSize="12" 
+                   Grid.Row="1" 
+                   Visibility="Visible" 
+                   Foreground="Red"/>
+        <Image Source="/VT4Horse;component/Resources/horse.png" 
+               Grid.Row="2" 
+               Width="90" 
+               Height="45" 
+               MouseLeftButtonDown="Image_MouseLeftButtonDown"
+               MouseRightButtonDown="Image_MouseRightButtonDown"/>
+    </Grid>
+</UserControl>

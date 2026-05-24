@@ -1,0 +1,87 @@
+﻿<Window x:Class="FP2ImportingExportingDataWPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Excel и Word - Работа с данными" 
+        Height="700" Width="1000"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="10">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="5">
+                <TextBlock Text="ИМПОРТ-ЭКСПОРТ ДАННЫХ ПРИЛОЖЕНИЯ В ФОРМАТЕ EXCEL И WORD"
+                           FontWeight="SemiBold" 
+                           Margin="0 5 0 5"/>
+                <WrapPanel>
+                    <Button Content="Импорт Excel" 
+                            Command="{Binding OpenExcelCommand}" 
+                            Padding="10 5" 
+                            Margin="5" 
+                            Width="150"/>
+                    <Button Content="Импорт CSV" 
+                            Command="{Binding ImportCsvCommand}" 
+                            Padding="10 5" 
+                            Margin="5"/>
+                    <Button Content="Импорт JSON" 
+                            Command="{Binding ImportJsonCommand}" 
+                            Padding="10 5" 
+                            Margin="5"/>
+                    <Button Content="Импорт Word"
+                            Command="{Binding ImportWordCommand}" 
+                            Padding="10 5" 
+                            Margin="5"/>
+                </WrapPanel>
+
+                <DataGrid ItemsSource="{Binding Products}" 
+                          AutoGenerateColumns="False" 
+                          CanUserAddRows="True"
+                          CanUserDeleteRows="True"
+                          IsReadOnly="False"
+                          Margin="0 10 0 0"
+                          MinHeight="150" Height="467">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="*"/>
+                        <DataGridTextColumn Header="Категория" Binding="{Binding Category}" Width="*"/>
+                        <DataGridTextColumn Header="Цена" Binding="{Binding Price}" Width="*"/>
+                        <DataGridTextColumn Header="Количество" Binding="{Binding Quantity}" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+                <WrapPanel>
+                    <Button Content="Сохранить в Excel" 
+                            Command="{Binding SaveExcelCommand}" 
+                            Padding="10 5" 
+                            Margin="5" 
+                            Width="150"/>
+                    <Button Content="Создать отчет Excel" 
+                            Command="{Binding CreateExcelReportCommand}" 
+                            Padding="10 5" 
+                            Margin="5" 
+                            Width="180" 
+                            Background="#27AE60" 
+                            Foreground="White"/>
+                    <Button Content="Создать отчет Word" 
+                            Command="{Binding CreateWordReportCommand}" 
+                            Padding="10 5" 
+                            Margin="5" 
+                            Width="160" 
+                            Background="#2980B9" 
+                            Foreground="White"/>
+                    <Button Content="Очистить" 
+                            Command="{Binding ClearCommand}" 
+                            Padding="10 5" 
+                            Margin="5" 
+                            Width="160" 
+                            Background="#FFA500" 
+                            Foreground="White"/>
+                </WrapPanel>
+                    <Button Content="Выход"
+                            Command="{Binding ExitCommand}"
+                            Padding="10 5" 
+                            Margin="5" 
+                            Width="160" 
+                            Background="#800000" 
+                            Foreground="White"
+                            HorizontalAlignment="Right"/>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>

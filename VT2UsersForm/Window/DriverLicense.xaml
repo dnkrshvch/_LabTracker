@@ -1,0 +1,247 @@
+﻿<Window x:Class="VT2UsersForm.DriverLicense"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:VT2UsersForm" 
+        xmlns:conv="clr-namespace:VT2UsersForm.Converters"
+        xmlns:obj="clr-namespace:VT2UsersForm.Object"
+        xmlns:sys="clr-namespace:System;assembly=mscorlib"  
+        mc:Ignorable="d"
+        Title="DriverLicense" Height="550" Width="800" FontSize="20"
+        WindowStartupLocation="CenterOwner">
+    <Window.Resources>
+        <conv:ImageConverter x:Key="imageConverter"/>
+        <conv:GenderConverter x:Key="genderConverter"/>
+        <ObjectDataProvider x:Key="ColorEyes" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type TypeName="obj:COLOREYES"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+        <Style TargetType="TextBox">
+            <Style.Triggers>
+                <Trigger Property="Validation.HasError" Value="True">
+                    <Setter Property="ToolTip" 
+                            Value="{Binding RelativeSource={RelativeSource Self},
+                        Path=(Validation.Errors)[0].ErrorContent}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style TargetType="DatePicker">
+            <Style.Triggers>
+                <Trigger Property="Validation.HasError" Value="True">
+                    <Setter Property="ToolTip" 
+                     Value="{Binding RelativeSource={RelativeSource Self},
+                 Path=(Validation.Errors)[0].ErrorContent}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <ControlTemplate x:Key="validationFailed">
+            <Border BorderBrush="Orange" BorderThickness="6">
+                <StackPanel Orientation="Horizontal">
+                    <AdornedElementPlaceholder/>
+                    <TextBlock Foreground="Red" 
+                               FontSize="20" 
+                               FontWeight="Bold"
+                               Text="!"/>
+                </StackPanel>
+            </Border>
+        </ControlTemplate>
+    </Window.Resources>
+    <Grid x:Name="grid">
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#4A6FA5" Offset="0"/>
+                <GradientStop Color="#D8BFD8" Offset="1"/>
+            </LinearGradientBrush>
+        </Grid.Background>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <Label Content="DRIVER'S LICENSE" 
+               Grid.Column="1" 
+               Grid.ColumnSpan="2" 
+               FontSize="36"
+               Foreground="White"
+               FontFamily="Segoe Script" 
+               HorizontalAlignment="Center" 
+               VerticalAlignment="Center"/>
+            <Image x:Name="image" 
+                   Source="{Binding UriImage, Converter={StaticResource imageConverter}}"
+                   Grid.Row="1" 
+                   Grid.RowSpan="4"
+                   MouseDown="Image_MouseDown"
+                   Margin="10"/>
+        <TextBox x:Name="Name" 
+                 Text="{Binding Name}"
+                 Grid.Row="1" 
+                 Grid.Column="1"
+                 FontWeight="Bold" 
+                 Margin="15"/>
+        <TextBox x:Name="Number" 
+                 Validation.ErrorTemplate="{StaticResource validationFailed}"
+                 Grid.Row="1" 
+                 Grid.Column="2"
+                 FontWeight="Bold" 
+                 Margin="15">
+            <TextBox.Text>
+                <Binding Path="Number">
+                    <Binding.ValidationRules>
+                        <DataErrorValidationRule/>
+                    </Binding.ValidationRules>
+                </Binding>
+            </TextBox.Text>
+        </TextBox>
+        <TextBox x:Name="Address" 
+                 Text="{Binding Address}"
+                 Grid.Row="2" 
+                 Grid.Column="1"
+                 FontWeight="Bold" 
+                 Margin="15"/>
+        <StackPanel Grid.Row="2"
+                    Grid.Column="2"
+                    Orientation="Horizontal">
+            <Label Content="Class"
+                   Margin="10 15"/>
+            <TextBox x:Name="Class"
+                     Validation.ErrorTemplate="{StaticResource validationFailed}"
+                     FontWeight="Bold"
+                     Margin="20 15"
+                     Width="40">
+                <TextBox.Text>
+                    <Binding Path="Class1">
+                        <Binding.ValidationRules>
+                            <DataErrorValidationRule/>
+                        </Binding.ValidationRules>
+                    </Binding>
+                </TextBox.Text>
+            </TextBox>
+        </StackPanel>
+        <StackPanel Grid.Row="3"
+                    Grid.Column="1"
+                    Orientation="Horizontal">
+            <Label Content="DOB"
+                   Margin="10 15"/>
+            <DatePicker x:Name="DOB" 
+                        Validation.ErrorTemplate="{StaticResource validationFailed}"
+                        Margin="10 15" 
+                        Width="170">
+                <DatePicker.SelectedDate>
+                    <Binding Path="Dob">
+                        <Binding.ValidationRules>
+                            <DataErrorValidationRule/>
+                        </Binding.ValidationRules>
+                    </Binding>
+                </DatePicker.SelectedDate>
+            </DatePicker>
+        </StackPanel>
+        <StackPanel Grid.Row="3"
+                    Grid.Column="2"
+                    Orientation="Horizontal">
+            <Label Content="ISS"
+                   Margin="10 15"/>
+            <DatePicker x:Name="ISS" 
+                        Validation.ErrorTemplate="{StaticResource validationFailed}"
+                        Margin="10 15" 
+                        Width="170">
+                <DatePicker.SelectedDate>
+                    <Binding Path="Iss">
+                        <Binding.ValidationRules>
+                            <DataErrorValidationRule/>
+                        </Binding.ValidationRules>
+                    </Binding>
+                </DatePicker.SelectedDate>
+            </DatePicker>
+        </StackPanel>
+        <GroupBox Header="SEX" Grid.Row="4" Grid.Column="1">
+            <StackPanel Orientation="Horizontal">
+                <RadioButton x:Name="RBMale" 
+                             Content="male"
+                             IsChecked="{Binding Gender, 
+                    Converter={StaticResource genderConverter}, 
+                    ConverterParameter={x:Static obj:GENDER.male}}"/>
+                <RadioButton x:Name="RBFemale" 
+                             Content="female"
+                             IsChecked="{Binding Gender, 
+                    Converter={StaticResource genderConverter}, 
+                    ConverterParameter={x:Static obj:GENDER.female}}"/>
+                <RadioButton x:Name="RBVariant" Content="variant"
+                    IsChecked="{Binding Gender, 
+                    Converter={StaticResource genderConverter}, 
+                    ConverterParameter={x:Static obj:GENDER.variant}}"/>
+            </StackPanel>
+        </GroupBox>
+        <CheckBox x:Name="Donor" Grid.Row="5" 
+                  IsChecked="{Binding Donor}"
+                  Content="Organ donor"
+                  HorizontalAlignment="Center"
+                  VerticalAlignment="Center"/>
+        <StackPanel Grid.Row="4"
+                    Grid.Column="2"
+                    Orientation="Horizontal">
+            <Label Content="EXP"
+                   Margin="10 15"/>
+            <DatePicker x:Name="EXP" 
+                        Validation.ErrorTemplate="{StaticResource validationFailed}"
+                        Margin="10 15" 
+                        Width="170">
+                <DatePicker.SelectedDate>
+                    <Binding Path="Exp">
+                        <Binding.ValidationRules>
+                            <DataErrorValidationRule/>
+                        </Binding.ValidationRules>
+                    </Binding>
+                </DatePicker.SelectedDate>
+            </DatePicker>
+        </StackPanel>
+        <StackPanel Grid.Row="5" 
+                    Grid.Column="1" 
+                    Orientation="Horizontal">
+            <Label Content="Eyes" Margin="10 15"/>
+            <ComboBox x:Name="Eyes" 
+                      ItemsSource="{Binding Source={StaticResource ColorEyes}}"
+                      SelectedValue="{Binding Eyes}"
+                      Margin="10 15" 
+                      Width="170"/>
+        </StackPanel>
+        <StackPanel Grid.Row="5" 
+                    Grid.Column="2" 
+                    Orientation="Horizontal">
+            <Label Content="HGT" Margin="10 15"/>
+            <Slider x:Name="Hgt" 
+                    Value="{Binding Hgt}"
+                    Margin="10 15" Width="170"
+                    Minimum="0"
+                    Maximum="250"
+                    TickPlacement="TopLeft"
+                    TickFrequency="10"
+                    AutoToolTipPlacement="TopLeft"/>
+        </StackPanel>
+        <Button Grid.Row="6" 
+                Grid.Column="0" 
+                Content="Save"
+                Margin="50 20"
+                Click="Button_SaveClick"/>
+        <Button Grid.Row="6" 
+                Grid.Column="1" 
+                Content="Load"
+                Margin="50 20"
+                Click="Button_LoadClick"/>
+        <Button Grid.Row="6" 
+                Grid.Column="2" 
+                Content="Clear"
+                Margin="50 20"
+                Click="Button_ClearClick"/>
+    </Grid>
+</Window>

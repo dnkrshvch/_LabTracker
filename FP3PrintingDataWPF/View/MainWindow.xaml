@@ -1,0 +1,59 @@
+﻿<Window x:Class="FP3PrintingDataWPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:FP3PrintingDataWPF"
+        mc:Ignorable="d"
+        Title="Printing data" Height="700" Width="1000">
+    
+    <Grid Margin="10">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="5">
+                <TextBlock Text="ВЫВОД ДАННЫХ НА ПЕЧАТЬ"
+                           FontWeight="SemiBold" 
+                           Margin="0 5 0 5"/>
+                <WrapPanel>
+                    <Button Content="Загрузить данные из Excel" 
+                            Command="{Binding OpenExcelCommand}"
+                            Style="{StaticResource MenuButtonStyle}" Width="200"/>
+                </WrapPanel>
+                <DataGrid ItemsSource="{Binding Sales}"
+                          AutoGenerateColumns="False" 
+                          CanUserAddRows="True"
+                          CanUserDeleteRows="True"
+                          IsReadOnly="False"
+                          Margin="0 10 0 0"
+                          Height="483">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Товар" Binding="{Binding Product}" Width="*"/>
+                        <DataGridTextColumn Header="Модель" Binding="{Binding Model}" Width="*"/>
+                        <DataGridTextColumn Header="Артикул" Binding="{Binding Article}" Width="*"/>
+                        <DataGridTextColumn Header="Категория" Binding="{Binding Category}" Width="*"/>
+                        <DataGridTextColumn Header="Цена" Binding="{Binding Price}" Width="*"/>
+                        <DataGridTextColumn Header="Количество" Binding="{Binding Quantity}" Width="*"/>
+                        <DataGridTextColumn Header="Дата" Binding="{Binding DateOrder, StringFormat=dd.MM.yyyy}" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+                <WrapPanel>
+                    <Button Content="Отчет TXT" 
+                            Style="{StaticResource MenuButtonStyle}"
+                            Command="{Binding SaveTxtReportCommand}"/>
+                    <Button Content="Отчет PDF" 
+                            Style="{StaticResource MenuButtonStyle}" 
+                            Command="{Binding SavePdfReportCommand}"
+                            Background="#FFA07A"/>
+                    <Button Content="Очистить" 
+                            Command="{Binding ClearCommand}"
+                            Style="{StaticResource MenuButtonStyle}" 
+                            Background="#F5DEB3"/>
+                </WrapPanel>
+                <Button Content="Выход"
+                        Command="{Binding ExitCommand}"
+                        Style="{StaticResource MenuButtonStyle}" 
+                        HorizontalAlignment="Right"
+                        Background="#FF6347"/>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>

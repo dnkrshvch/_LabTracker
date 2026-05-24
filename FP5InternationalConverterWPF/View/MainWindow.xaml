@@ -1,0 +1,267 @@
+﻿<Window x:Class="FP5InternationalConverterWPF.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:FP5InternationalConverterWPF.Services"
+        mc:Ignorable="d"
+        Title="{DynamicResource AppTitle}"
+        Height="600"
+        Width="800"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility"/>
+        <local:UnitTypeToStringConverter x:Key="UnitTypeToString"/>
+    </Window.Resources>
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Language Switch -->
+        <StackPanel Grid.Row="0"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Margin="0,0,0,10">
+
+            <TextBlock Text="{DynamicResource LanguageLabel}"
+                       VerticalAlignment="Center"/>
+
+            <RadioButton Content="{DynamicResource English}"
+                         GroupName="Language"
+                         IsChecked="True"
+                         Command="{Binding ChangeLanguageCommand}"
+                         CommandParameter="en-US"
+                         Margin="5,0"/>
+
+            <RadioButton Content="{DynamicResource Russian}"
+                         GroupName="Language"
+                         Command="{Binding ChangeLanguageCommand}"
+                         CommandParameter="ru-RU"
+                         Margin="5,0"/>
+
+            <RadioButton Content="{DynamicResource German}"
+                         GroupName="Language"
+                         Command="{Binding ChangeLanguageCommand}"
+                         CommandParameter="de-DE"
+                         Margin="5,0"/>
+        </StackPanel>
+
+        <!-- Greeting -->
+        <Border Grid.Row="1"
+                Background="LightBlue"
+                Padding="10"
+                Margin="0,0,0,20"
+                CornerRadius="5">
+            <TextBlock Text="{DynamicResource Greeting}"
+                       FontSize="18"
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center"/>
+        </Border>
+
+        <TabControl Grid.Row="2">
+
+            <!-- UNIT CONVERTER TAB -->
+            <TabItem Header="{DynamicResource UnitConverterTab}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="10">
+
+                        <GroupBox Header="{DynamicResource UnitConverterTab}"
+                                  Padding="10"
+                                  Margin="0,0,0,10">
+
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Grid.Row="0" Grid.Column="0"
+                                           Text="{DynamicResource From}"
+                                           VerticalAlignment="Center"
+                                           Margin="5"/>
+
+                                <ComboBox Grid.Row="0" Grid.Column="1"
+                                          ItemsSource="{Binding AvailableUnits}"
+                                          SelectedItem="{Binding SelectedFromUnit}"
+                                          Margin="5"
+                                          Width="200"
+                                          HorizontalAlignment="Left">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding Converter={StaticResource UnitTypeToString}}"/>
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+
+                                <TextBlock Grid.Row="1" Grid.Column="0"
+                                           Text="{DynamicResource Value}"
+                                           VerticalAlignment="Center"
+                                           Margin="5"/>
+
+                                <TextBox Grid.Row="1" Grid.Column="1"
+                                         Text="{Binding InputValue, UpdateSourceTrigger=PropertyChanged}"
+                                         Margin="5"
+                                         Width="200"
+                                         HorizontalAlignment="Left"/>
+
+                                <TextBlock Grid.Row="2" Grid.Column="0"
+                                           Text="{DynamicResource To}"
+                                           VerticalAlignment="Center"
+                                           Margin="5"/>
+
+                                <ComboBox Grid.Row="2" Grid.Column="1"
+                                          ItemsSource="{Binding AvailableUnits}"
+                                          SelectedItem="{Binding SelectedToUnit}"
+                                          Margin="5"
+                                          Width="200"
+                                          HorizontalAlignment="Left">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding Converter={StaticResource UnitTypeToString}}"/>
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+
+                                <Button Grid.Row="3" Grid.Column="1"
+                                        Content="{DynamicResource Convert}"
+                                        Command="{Binding ConvertCommand}"
+                                        Margin="5"
+                                        Padding="20,5"
+                                        Width="200"
+                                        HorizontalAlignment="Left"/>
+
+                                <TextBlock Grid.Row="4" Grid.Column="0"
+                                           Text="{DynamicResource Result}"
+                                           VerticalAlignment="Center"
+                                           Margin="5"/>
+
+                                <TextBox Grid.Row="4" Grid.Column="1"
+                                         Text="{Binding OutputValue}"
+                                         IsReadOnly="True"
+                                         Margin="5"
+                                         Width="200"
+                                         HorizontalAlignment="Left"
+                                         Background="LightYellow"/>
+                            </Grid>
+                        </GroupBox>
+
+                        <Border Background="LightPink"
+                                Padding="5"
+                                CornerRadius="3"
+                                Margin="0,5"
+                                Visibility="{Binding HasError, Converter={StaticResource BoolToVisibility}}">
+                            <TextBlock Text="{Binding ErrorMessage}"
+                                       Foreground="Red"/>
+                        </Border>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- FINANCIAL TAB -->
+            <TabItem Header="{DynamicResource FinancialReportTab}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="10">
+
+                        <GroupBox Header="{DynamicResource FinancialTransaction}"
+                                  Padding="10"
+                                  Margin="0,0,0,10">
+
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Amount -->
+                                <TextBlock Grid.Row="0" Grid.Column="0"
+               Text="{DynamicResource Amount}"
+               FontWeight="Bold"
+               Margin="0,5"/>
+
+                                <TextBox Grid.Row="0" Grid.Column="1"
+               Text="{Binding CurrentTransaction.Amount}"
+               Margin="10,5"/>
+
+                                <!-- Date -->
+                                <TextBlock Grid.Row="1" Grid.Column="0"
+               Text="{DynamicResource Date}"
+               FontWeight="Bold"
+               Margin="0,5"/>
+
+                                <TextBox Grid.Row="1" Grid.Column="1"
+               Text="{Binding CurrentTransaction.TransactionDate, StringFormat={}{0:d}}"
+               Margin="10,5"/>
+
+                                <!-- Percentage -->
+                                <TextBlock Grid.Row="2" Grid.Column="0"
+               Text="{DynamicResource Percentage}"
+               FontWeight="Bold"
+               Margin="0,5"/>
+
+                                <TextBox Grid.Row="2" Grid.Column="1"
+               Text="{Binding CurrentTransaction.Percentage, StringFormat={}{0:P2}}"
+               Margin="10,5"/>
+
+                            </Grid>
+                        </GroupBox>
+
+                        <Button Content="{DynamicResource GenerateReport}"
+                                Command="{Binding GenerateReportCommand}"
+                                Margin="5"
+                                Padding="10,5"
+                                HorizontalAlignment="Left"/>
+
+                        <GroupBox Header="{DynamicResource FormattedReport}"
+                                  Padding="10"
+                                  Margin="0,10">
+
+                            <Border Background="LightCyan"
+                                    Padding="10"
+                                    CornerRadius="5">
+                                <TextBlock Text="{Binding FinancialReport}"
+                                           FontFamily="Consolas"
+                                           TextWrapping="Wrap"/>
+                            </Border>
+                        </GroupBox>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+        </TabControl>
+
+        <StatusBar Grid.Row="3" Margin="0,10,0,0">
+            <StatusBarItem>
+                <TextBlock Text="{Binding CurrentCultureName,
+                                  StringFormat={}{0}}"/>
+            </StatusBarItem>
+        </StatusBar>
+
+    </Grid>
+</Window>

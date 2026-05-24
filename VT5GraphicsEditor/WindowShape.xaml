@@ -1,0 +1,81 @@
+﻿<Window x:Class="VT5GraphicsEditor.WindowShape"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:xctk = "http://schemas.xceed.com/wpf/xaml/toolkit"
+        xmlns:local="clr-namespace:VT5GraphicsEditor"
+        mc:Ignorable="d"
+        Title="WindowShape" Height="450" Width="400" FontSize="24">
+    <Window.Resources>
+        <Style TargetType="Label">
+            <Setter Property="Control.Margin" Value="10 5"/>
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="Control.Margin" Value="20 10"/>
+        </Style>
+        <Style TargetType="xctk:ColorPicker">
+            <Setter Property="Margin" Value="20 10"/>
+            <Setter Property="Width" Value="150"/>
+            <Setter Property="Height" Value="45"/>
+            <Setter Property="ShowDropDownButton" Value="True"/>
+        </Style>
+        <Style TargetType="xctk:IntegerUpDown">
+            <Setter Property="Margin" Value="20 10"/>
+            <Setter Property="Width" Value="150"/>
+            <Setter Property="Height" Value="45"/>
+        </Style>
+    </Window.Resources>
+    <Grid x:Name="grid" Background="Lavender">
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Label Content="Background"/>
+        <Label Content="Foreground" Grid.Row="1"/>
+        <Label Content="Width" Grid.Row="2"/>
+        <Label Content="Height" Grid.Row="3"/>
+        <Label Content="Thickness" Grid.Row="4"/>
+        <xctk:ColorPicker 
+            Grid.Column="1" 
+            SelectedColor="{Binding Background}"/>
+        <xctk:ColorPicker 
+            Grid.Column="1" 
+            Grid.Row="1" 
+            SelectedColor="{Binding Foreground}"/>
+        <xctk:IntegerUpDown 
+            Grid.Row="2" 
+            Grid.Column="1" 
+            Value="{Binding ShapeWidth}" 
+            Maximum="200" 
+            Minimum="0"/>
+        <xctk:IntegerUpDown 
+            Grid.Row="3" 
+            Grid.Column="1" 
+            Value="{Binding ShapeHeight}" 
+            Maximum="200" 
+            Minimum="0"/>
+        <xctk:IntegerUpDown 
+            Grid.Row="4" 
+            Grid.Column="1" 
+            Value="{Binding Thickness}" 
+            Maximum="10" 
+            Minimum="0"/>
+        <Button Content="Cancel" 
+                Grid.Row="5" 
+                Grid.Column="0" 
+                Click="ButtonCancel"/>
+        <Button Content="OK"
+                Grid.Row="5"
+                Grid.Column="1" 
+                Click="ButtonOK"/>
+    </Grid>
+</Window>

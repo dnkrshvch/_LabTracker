@@ -1,0 +1,39 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <sys:String x:Key="AppTitle">Internationaler Einheitenumrechner</sys:String>
+    <sys:String x:Key="Greeting">Willkommen zum internationalen Einheitenumrechner!</sys:String>
+    <sys:String x:Key="LanguageLabel">Sprache:</sys:String>
+    <sys:String x:Key="English">Englisch</sys:String>
+    <sys:String x:Key="Russian">Russisch</sys:String>
+    <sys:String x:Key="German">Deutsch</sys:String>
+
+    <sys:String x:Key="UnitConverterTab">Einheitenumrechner</sys:String>
+    <sys:String x:Key="FinancialReportTab">Finanzbericht</sys:String>
+    <sys:String x:Key="FinancialTransaction">Finanztransaktion</sys:String>
+    <sys:String x:Key="FormattedReport">Formatierter Bericht</sys:String>
+
+    <sys:String x:Key="From">Von</sys:String>
+    <sys:String x:Key="To">Nach</sys:String>
+    <sys:String x:Key="Value">Wert</sys:String>
+    <sys:String x:Key="Result">Ergebnis</sys:String>
+    <sys:String x:Key="Convert">Umrechnen</sys:String>
+
+    <sys:String x:Key="Amount">Betrag</sys:String>
+    <sys:String x:Key="Date">Datum</sys:String>
+    <sys:String x:Key="Percentage">Prozentsatz</sys:String>
+    <sys:String x:Key="GenerateReport">Bericht erstellen</sys:String>
+
+    <sys:String x:Key="ReportTitle">Finanzbericht</sys:String>
+    <sys:String x:Key="ReportAmount">Betrag</sys:String>
+    <sys:String x:Key="ReportDate">Datum</sys:String>
+    <sys:String x:Key="ReportPercentage">Prozentsatz</sys:String>
+    <sys:String x:Key="DecimalSeparator">Dezimaltrennzeichen</sys:String>
+    <sys:String x:Key="GroupSeparator">Tausendertrennzeichen</sys:String>
+
+    <sys:String x:Key="Meter">Meter</sys:String>
+    <sys:String x:Key="Kilometer">Kilometer</sys:String>
+    <sys:String x:Key="Mile">Meile</sys:String>
+    <sys:String x:Key="Foot">Fuß</sys:String>
+</ResourceDictionary>

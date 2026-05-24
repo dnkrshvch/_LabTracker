@@ -1,0 +1,39 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <sys:String x:Key="AppTitle">International Unit Converter</sys:String>
+    <sys:String x:Key="Greeting">Welcome to International Unit Converter!</sys:String>
+    <sys:String x:Key="LanguageLabel">Language:</sys:String>
+    <sys:String x:Key="English">English</sys:String>
+    <sys:String x:Key="Russian">Russian</sys:String>
+    <sys:String x:Key="German">German</sys:String>
+
+    <sys:String x:Key="UnitConverterTab">Unit Converter</sys:String>
+    <sys:String x:Key="FinancialReportTab">Financial Report</sys:String>
+    <sys:String x:Key="FinancialTransaction">Financial Transaction</sys:String>
+    <sys:String x:Key="FormattedReport">Formatted Report</sys:String>
+
+    <sys:String x:Key="From">From</sys:String>
+    <sys:String x:Key="To">To</sys:String>
+    <sys:String x:Key="Value">Value</sys:String>
+    <sys:String x:Key="Result">Result</sys:String>
+    <sys:String x:Key="Convert">Convert</sys:String>
+
+    <sys:String x:Key="Amount">Amount</sys:String>
+    <sys:String x:Key="Date">Date</sys:String>
+    <sys:String x:Key="Percentage">Percentage</sys:String>
+    <sys:String x:Key="GenerateReport">Generate Report</sys:String>
+
+    <sys:String x:Key="ReportTitle">Financial Report</sys:String>
+    <sys:String x:Key="ReportAmount">Amount</sys:String>
+    <sys:String x:Key="ReportDate">Date</sys:String>
+    <sys:String x:Key="ReportPercentage">Percentage</sys:String>
+    <sys:String x:Key="DecimalSeparator">Decimal Separator</sys:String>
+    <sys:String x:Key="GroupSeparator">Group Separator</sys:String>
+
+    <sys:String x:Key="Meter">Meter</sys:String>
+    <sys:String x:Key="Kilometer">Kilometer</sys:String>
+    <sys:String x:Key="Mile">Mile</sys:String>
+    <sys:String x:Key="Foot">Foot</sys:String>
+</ResourceDictionary>
