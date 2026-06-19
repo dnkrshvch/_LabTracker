@@ -1,0 +1,164 @@
+﻿@{
+    ViewData["Title"] = "Добавление заказа";
+    Layout = "_Layout";
+}
+@model DB6BookByWebApp.Models.AddOrderViewModel
+
+<style>
+    .form-container {
+        max-width: 800px;
+        margin: 0 auto;
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    label {
+        display: inline-block;
+        width: 120px;
+        font-weight: bold;
+    }
+
+    select, input[type="date"] {
+        padding: 8px;
+        width: 250px;
+    }
+
+    .book-row {
+        background: #f9f9f9;
+        padding: 15px;
+        margin: 10px 0;
+        border-radius: 4px;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+    }
+
+        .book-row select {
+            flex: 2;
+        }
+
+        .book-row input {
+            width: 100px;
+            padding: 8px;
+        }
+
+    .btn-add {
+        background-color: #2196F3;
+        color: white;
+        padding: 8px 15px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+
+    .btn-submit {
+        background-color: #4CAF50;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+    .btn-remove {
+        background-color: #f44336;
+        color: white;
+        padding: 8px 15px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    .error {
+        background-color: #ffebee;
+        color: #c62828;
+        padding: 15px;
+        border-radius: 4px;
+        margin-bottom: 20px;
+    }
+
+    hr {
+        margin: 20px 0;
+    }
+</style>
+
+<h2>Добавление нового заказа</h2>
+
+@if (ViewBag.Error != null)
+{
+    <div class="error">@ViewBag.Error</div>
+}
+
+<div class="form-container">
+    <form method="post" action="/Orders/Add" id="orderForm">
+        <div class="form-group">
+            <label>Покупатель:</label>
+            <select name="customerId" required>
+                <option value="">-- Выберите покупателя --</option>
+                @foreach (var customer in Model.Customers)
+                {
+                    <option value="@customer.Id">@customer.LastName @customer.FirstName</option>
+                }
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Дата заказа:</label>
+            <input type="date" name="orderDate" value="@Model.OrderDate.ToString("yyyy-MM-dd")" required />
+        </div>
+
+        <hr />
+
+        <h3>Книги в заказе</h3>
+
+        <div id="booksContainer">
+            <div class="book-row" data-index="0">
+                <select name="bookIds" required>
+                    <option value="">-- Выберите книгу --</option>
+                    @foreach (var book in Model.Books)
+                    {
+                        <option value="@book.Id">@book.Title - @book.Price.ToString("C")</option>
+                    }
+                </select>
+                <input type="number" name="quantities" placeholder="Количество" min="1" value="1" required />
+                <button type="button" class="btn-remove" onclick="removeBook(this)">Удалить</button>
+            </div>
+        </div>
+
+        <button type="button" class="btn-add" onclick="addBook()">Добавить еще книгу</button>
+
+        <hr />
+
+        <div class="form-group">
+            <button type="submit" class="btn-submit">Создать заказ</button>
+            <a href="/Orders/Index" style="margin-left: 10px;">Отмена</a>
+        </div>
+    </form>
+</div>
+
+<script>
+    function addBook() {
+        const container = document.getElementById('booksContainer');
+        const template = document.querySelector('.book-row').cloneNode(true);
+        template.querySelector('select').value = '';
+        template.querySelector('input').value = '1';
+        container.appendChild(template);
+    }
+
+    function removeBook(button) {
+        const container = document.getElementById('booksContainer');
+        if (container.children.length > 1) {
+            button.closest('.book-row').remove();
+        } else {
+            alert('Должна быть хотя бы одна книга в заказе');
+        }
+    }
+</script>

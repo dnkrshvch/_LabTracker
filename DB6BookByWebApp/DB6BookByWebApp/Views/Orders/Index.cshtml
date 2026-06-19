@@ -1,0 +1,89 @@
+﻿@{
+    ViewData["Title"] = "Список заказов";
+    Layout = "_Layout";
+}
+@model IEnumerable<DB6BookByWebApp.Models.OrderViewModel>
+
+<style>
+    .order-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+
+    .order-table th {
+        background-color: #4CAF50;
+        color: white;
+        padding: 12px;
+        text-align: left;
+    }
+
+    .order-table td {
+        padding: 10px;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .order-table tr:hover {
+        background-color: #f5f5f5;
+    }
+
+    .status-new { background-color: #2196F3; color: white; padding: 3px 8px; border-radius: 4px; font-size: 12px; }
+    .status-completed { background-color: #4CAF50; color: white; padding: 3px 8px; border-radius: 4px; font-size: 12px; }
+    .status-processing { background-color: #FF9800; color: white; padding: 3px 8px; border-radius: 4px; font-size: 12px; }
+    .status-cancelled { background-color: #f44336; color: white; padding: 3px 8px; border-radius: 4px; font-size: 12px; }
+
+    .error {
+        background-color: #ffebee;
+        color: #c62828;
+        padding: 15px;
+        border-radius: 4px;
+        border-left: 4px solid #c62828;
+    }
+</style>
+
+<h2>Список заказов</h2>
+
+@if (ViewBag.Error != null)
+{
+    <div class="error">@ViewBag.Error</div>
+}
+else if (Model != null && Model.Any())
+{
+    <p>Всего заказов: <strong>@Model.Count()</strong></p>
+
+    <table class="order-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Покупатель</th>
+                <th>Дата заказа</th>
+                <th>Сумма</th>
+                <th>Статус</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var order in Model)
+            {
+                <tr>
+                    <td>@order.Id</td>
+                    <td>@order.CustomerName</td>
+                    <td>@order.OrderDate.ToString("dd.MM.yyyy")</td>
+                    <td>@order.TotalAmount.ToString("C")</td>
+                    <td>
+                        @if (order.Status == "new") { <span class="status-new">Новый</span> }
+                        else if (order.Status == "processing") { <span class="status-processing">В обработке</span> }
+                        else if (order.Status == "completed") { <span class="status-completed">Выполнен</span> }
+                        else if (order.Status == "cancelled") { <span class="status-cancelled">Отменен</span> }
+                        else { <span>@order.Status</span> }
+                    </td>
+                    <td><a href="/Orders/Details/@order.Id" style="color: #4CAF50;">Подробнее</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="error">В базе данных нет заказов.</div>
+}

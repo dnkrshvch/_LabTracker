@@ -31,6 +31,7 @@ namespace _LabTracker.ViewModel
                 Lectures = new()
                 {
                     new TaskItem { Title = "Основное из лекций 1-8", Number = "FALec1-8" },
+                    new TaskItem { Title = "ГОСТ ИСО 5807-85", Number = "FA" },
                 },
                 Konspects = new()
                 {
@@ -57,12 +58,12 @@ namespace _LabTracker.ViewModel
             new DisciplineItem
             {
                 Name = "Архитектура операционных систем",
-                Teacher = "",
+                Teacher = "Горбачев Дмитрий Владимирович",
                 Labs = new()
                 {},
                 Lectures = new()
                 {
-                    new TaskItem { Title = "Диски", Number = "AOSLec1" },
+                    new TaskItem { Title = "Доп. материал - Диски", Number = "AOSLec1" },
                 },
                 Konspects = new()
                 {
@@ -145,6 +146,30 @@ namespace _LabTracker.ViewModel
             },
             new DisciplineItem
             {
+                Name = "Основы проектирования баз данных",
+                Teacher = "Голда Ольга Алексеевна",
+                Labs = new()
+                {
+                    new TaskItem { Title = "#1 Создание WIN API приложений с графическим интерфейсом", Number = "DB6" },
+                },
+                Lectures = new()
+                {
+
+                },
+                Konspects = new()
+                {
+                    new TaskItem { Title = "#3 Базовые команды SQL", Number = "DBK3" },
+                },
+                LabTasks = new()
+                {
+                },
+                Reports = new()
+                {
+
+                },
+            },
+            new DisciplineItem
+            {
                 Name = "Основы визуального програмирования на C#",
                 Teacher = "Желакович Ирина Миролюбовна",
                 Labs = new()
@@ -168,25 +193,27 @@ namespace _LabTracker.ViewModel
                 },
                 LabTasks = new()
                 {
-                    new TaskItem { Title = "#1 Основы разметки. Калькулятор и конвертер", Number = "VT1Z" },
-                    new TaskItem { Title = "#2 Элементы упраления. Создание карточки", Number = "VT2Z" },
-                    new TaskItem { Title = "#3 Привязка данных и валидация. Создание карточки", Number = "VT3Z" },
-                    new TaskItem { Title = "#4 Создание пользовательских элементов управления. Лошадиные бега", Number = "VT4Z" },
-                    new TaskItem { Title = "#5 Меню, команды, диалоговые окна. Графический редактор", Number = "VT5Z" },
-                    new TaskItem { Title = "#6 Разработка многопоточных приложений с графическим интерфейсом", Number = "VT6Z" },
-                    new TaskItem { Title = "#7 Работа с базой данных в подключенном стиле", Number = "VT7Z" },
-                    new TaskItem { Title = "#8 Знакомство с технологией ADO.NET Entity Framework", Number = "VT8Z" },
-                    new TaskItem { Title = "#9-10 Основы LINQ to Entities. Архитектура MVVM", Number = "VT9Z" },
+                    new TaskItem { Title = "#1 Основы разметки. Калькулятор и конвертер", Number = "VTZ1" },
+                    new TaskItem { Title = "#2 Элементы упраления. Создание карточки", Number = "VTZ2" },
+                    new TaskItem { Title = "#3 Привязка данных и валидация. Создание карточки", Number = "VTZ3" },
+                    new TaskItem { Title = "#4 Создание пользовательских элементов управления. Лошадиные бега", Number = "VTZ4" },
+                    new TaskItem { Title = "#5 Меню, команды, диалоговые окна. Графический редактор", Number = "VTZ5" },
+                    new TaskItem { Title = "#6 Разработка многопоточных приложений с графическим интерфейсом", Number = "VTZ6" },
+                    new TaskItem { Title = "#7 Работа с базой данных в подключенном стиле", Number = "VTZ7" },
+                    new TaskItem { Title = "#8 Знакомство с технологией ADO.NET Entity Framework", Number = "VTZ8" },
+                    new TaskItem { Title = "#9-10 Основы LINQ to Entities. Архитектура MVVM", Number = "VTZ9" },
                 },
             },
             new DisciplineItem
             {
                 Name = "Системное программирование",
-                Teacher = "",
+                Teacher = "Базылев Евгений Николаевич",
                 Labs = new()
                 {
                     new TaskItem { Title = "#1 Создание WIN API приложений с графическим интерфейсом", Number = "SP1" },
-                    new TaskItem { Title = "#2 Обработка сообщений в Windows-приложении с графическим интерфейсом.", Number = "SP2" },
+                    new TaskItem { Title = "#2 Обработка сообщений в Windows-приложении с графическим интерфейсом", Number = "SP2" },
+                    new TaskItem { Title = "#3 Индивидуальное задание. Вариант 4.", Number = "SP3" },
+                    new TaskItem { Title = "#4 Ресурсы Windows-приложений, создание и подключение ресурса меню", Number = "SP4" },
                 },
                 Lectures = new()
                 {
@@ -198,7 +225,8 @@ namespace _LabTracker.ViewModel
                 },
                 LabTasks = new()
                 {
-
+                    new TaskItem { Title = "#3 Индивидуальное задание. Вариант 4.", Number = "SPZ3" },
+                    new TaskItem { Title = "#4 Ресурсы Windows-приложений, создание и подключение ресурса меню", Number = "SPZ4" },
                 },
                 Reports = new()
                 {

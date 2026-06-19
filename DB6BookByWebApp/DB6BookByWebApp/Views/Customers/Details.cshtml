@@ -1,0 +1,80 @@
+﻿@{
+    ViewData["Title"] = "Детали покупателя";
+    Layout = "_Layout";
+}
+@model DB6BookByWebApp.Models.Customer
+
+<style>
+    .info-card {
+        background-color: white;
+        border-radius: 8px;
+        padding: 20px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .info-row {
+        margin: 15px 0;
+        padding: 10px;
+        border-bottom: 1px solid #eee;
+    }
+
+    .label {
+        font-weight: bold;
+        color: #4CAF50;
+        display: inline-block;
+        width: 120px;
+    }
+
+    .back-link {
+        display: inline-block;
+        margin-top: 20px;
+        color: #4CAF50;
+        text-decoration: none;
+        padding: 10px 20px;
+        border: 1px solid #4CAF50;
+        border-radius: 4px;
+    }
+
+        .back-link:hover {
+            background-color: #4CAF50;
+            color: white;
+        }
+</style>
+
+<h2>Информация о покупателе</h2>
+
+@if (Model != null)
+{
+    <div class="info-card">
+        <div class="info-row">
+            <span class="label">ID:</span>
+            <span>@Model.Id</span>
+        </div>
+        <div class="info-row">
+            <span class="label">Имя:</span>
+            <span>@Model.FirstName</span>
+        </div>
+        <div class="info-row">
+            <span class="label">Фамилия:</span>
+            <span>@Model.LastName</span>
+        </div>
+        <div class="info-row">
+            <span class="label">Email:</span>
+            <span>@Model.Email</span>
+        </div>
+        <div class="info-row">
+            <span class="label">Телефон:</span>
+            <span>@Model.Phone</span>
+        </div>
+        <div class="info-row">
+            <span class="label">Адрес:</span>
+            <span>@Model.Address</span>
+        </div>
+    </div>
+}
+else
+{
+    <div class="error">Покупатель не найден</div>
+}
+
+<a href="/Customer/Index" class="back-link">Назад к списку</a>

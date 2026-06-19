@@ -1,0 +1,153 @@
+﻿@{
+    ViewData["Title"] = "Редактирование заказа";
+    Layout = "_Layout";
+}
+@model DB6BookByWebApp.Models.EditOrderViewModel
+
+<style>
+    .form-container {
+        max-width: 600px;
+        margin: 0 auto;
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    label {
+        display: inline-block;
+        width: 120px;
+        font-weight: bold;
+    }
+
+    select, input {
+        padding: 8px;
+        width: 250px;
+    }
+
+    .readonly-field {
+        background-color: #f5f5f5;
+        color: #666;
+    }
+
+    .items-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 15px 0;
+    }
+
+        .items-table th, .items-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+
+        .items-table th {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+    button {
+        background-color: #2196F3;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    .error {
+        color: red;
+        margin-bottom: 15px;
+        padding: 10px;
+        background: #ffebee;
+        border-left: 3px solid red;
+    }
+</style>
+
+<h2>Редактирование заказа #@Model.Id</h2>
+
+<div class="form-container">
+    @if (ViewBag.Error != null)
+    {
+        <div class="error">@ViewBag.Error</div>
+    }
+
+    <form method="post" action="/Orders/Edit">
+        <input type="hidden" name="id" value="@Model.Id" />
+
+        <div class="form-group">
+            <label>ID заказа:</label>
+            <input type="text" value="@Model.Id" readonly class="readonly-field" />
+            <small>(ID нельзя изменить)</small>
+        </div>
+
+        <div class="form-group">
+            <label>Покупатель:</label>
+            <select name="customerId">
+                @foreach (var customer in Model.Customers)
+                {
+                    if (customer.Id == Model.CustomerId)
+                    {
+                        <option value="@customer.Id" selected>@customer.LastName @customer.FirstName</option>
+                    }
+                    else
+                    {
+                        <option value="@customer.Id">@customer.LastName @customer.FirstName</option>
+                    }
+                }
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Дата заказа:</label>
+            <input type="text" value="@Model.OrderDate.ToString("dd.MM.yyyy")" readonly class="readonly-field" />
+            <small>(Дату нельзя изменить)</small>
+        </div>
+
+        <div class="form-group">
+            <label>Статус:</label>
+            <select name="status">
+                <option value="new" @(Model.Status == "new" ? "selected" : "")>Новый</option>
+                <option value="processing" @(Model.Status == "processing" ? "selected" : "")>В обработке</option>
+                <option value="completed" @(Model.Status == "completed" ? "selected" : "")>Выполнен</option>
+                <option value="cancelled" @(Model.Status == "cancelled" ? "selected" : "")>Отменен</option>
+            </select>
+        </div>
+
+        @if (Model.CurrentItems != null && Model.CurrentItems.Any())
+        {
+            <h3>Товары в заказе:</h3>
+            <table class="items-table">
+                <thead>
+                    <tr>
+                        <th>Название</th>
+                        <th>Количество</th>
+                        <th>Цена</th>
+                        <th>Сумма</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.CurrentItems)
+                    {
+                        <tr>
+                            <td>@item.BookTitle</td>
+                            <td>@item.Quantity</td>
+                            <td>@item.Price.ToString("C")</td>
+                            <td>@item.Subtotal.ToString("C")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+
+        <div class="form-group">
+            <button type="submit">Сохранить изменения</button>
+            <a href="/Orders/Manage" style="margin-left: 10px;">Отмена</a>
+        </div>
+    </form>
+</div>

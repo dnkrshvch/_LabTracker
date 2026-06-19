@@ -1,0 +1,100 @@
+﻿@{
+    ViewData["Title"] = "Заказ создан";
+    Layout = "_Layout";
+}
+@model DB6BookByWebApp.Models.OrderViewModel
+
+<style>
+    .success-box {
+        background-color: #e8f5e9;
+        border: 1px solid #4CAF50;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 20px 0;
+    }
+
+    .order-details {
+        background: #f9f9f9;
+        padding: 15px;
+        border-radius: 5px;
+        margin: 15px 0;
+    }
+
+    .items-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+    }
+
+        .items-table th, .items-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+
+        .items-table th {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+    .btn {
+        display: inline-block;
+        padding: 10px 20px;
+        background-color: #4CAF50;
+        color: white;
+        text-decoration: none;
+        border-radius: 4px;
+        margin-right: 10px;
+    }
+
+    .btn-blue {
+        background-color: #2196F3;
+    }
+</style>
+
+<h2>Заказ успешно создан!</h2>
+
+<div class="success-box">
+    <h3>Детали заказа #@Model.Id</h3>
+
+    <div class="order-details">
+        <p><strong>Покупатель:</strong> @Model.CustomerName</p>
+        <p><strong>Дата заказа:</strong> @Model.OrderDate.ToString("dd.MM.yyyy")</p>
+        <p><strong>Статус:</strong> @Model.Status</p>
+        <p><strong>Общая сумма:</strong> <span style="font-weight: bold; color: #2e7d32;">@Model.TotalAmount.ToString("C")</span></p>
+    </div>
+
+    @if (Model.Items != null && Model.Items.Any())
+    {
+        <h3>Товары в заказе:</h3>
+        <table class="items-table">
+            <thead>
+                <tr>
+                    <th>Название</th>
+                    <th>ISBN</th>
+                    <th>Количество</th>
+                    <th>Цена</th>
+                    <th>Сумма</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Items)
+                {
+                    <tr>
+                        <td>@item.BookTitle</td>
+                        <td>@item.BookIsbn</td>
+                        <td>@item.Quantity</td>
+                        <td>@item.Price.ToString("C")</td>
+                        <td>@item.Subtotal.ToString("C")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+<div>
+    <a href="/Orders/Add" class="btn">Создать новый заказ</a>
+    <a href="/Orders/Details/@Model.Id" class="btn btn-blue">Перейти к заказу</a>
+    <a href="/Orders/Index" class="btn btn-blue">Список заказов</a>
+</div>

@@ -1,0 +1,75 @@
+// SP4Resources.rc — файл ресурсов приложения
+// Кодировка: UTF-8 (или ANSI для MSVC без /utf-8)
+
+#include "Resource.h"
+
+// ============================================================
+// ИКОНКИ
+// ============================================================
+IDI_ICON1   ICON    "res\\icon1.ico"
+IDI_SMALL   ICON    "res\\small.ico"
+
+// ============================================================
+// МЕНЮ
+// ============================================================
+IDR_MENU1 MENU
+BEGIN
+    POPUP "&Файл"
+    BEGIN
+        MENUITEM "&Создать\tCtrl+N",        IDM_FILE_NEW
+        MENUITEM "&Открыть\tCtrl+O",        IDM_FILE_OPEN
+        MENUITEM SEPARATOR
+        MENUITEM "В&ыход\tAlt+F4",          IDM_FILE_EXIT
+        // Команда "Закрыть документ" (IDM_FILE_CLOSEDOC)
+        // вставляется программно в WM_CREATE через InsertMenu
+    END
+
+    POPUP "&Правка"
+    BEGIN
+        MENUITEM "В&ыделить\tCtrl+A",       IDM_EDIT_SELECT,    GRAYED
+        MENUITEM "Вы&резать\tCtrl+X",       IDM_EDIT_CUT,       GRAYED
+        MENUITEM "&Копировать\tCtrl+C",     IDM_EDIT_COPY,      GRAYED
+        MENUITEM "В&ставить\tCtrl+V",       IDM_EDIT_PASTE,     GRAYED
+    END
+
+    POPUP "&Справка"
+    BEGIN
+        MENUITEM "&Помощь\tF1",             IDM_HELP_HELP
+        MENUITEM "&О программе...",         IDM_HELP_ABOUT
+    END
+END
+
+// ============================================================
+// АКСЕЛЕРАТОРЫ
+// ============================================================
+IDR_ACCELERATOR1 ACCELERATORS
+BEGIN
+    "N",    IDM_FILE_NEW,       VIRTKEY, CONTROL    // Ctrl+N  — Создать
+    "O",    IDM_FILE_OPEN,      VIRTKEY, CONTROL    // Ctrl+O  — Открыть
+    VK_F4,  IDM_FILE_EXIT,      VIRTKEY, ALT        // Alt+F4  — Выход
+    "A",    IDM_EDIT_SELECT,    VIRTKEY, CONTROL    // Ctrl+A  — Выделить
+    "X",    IDM_EDIT_CUT,       VIRTKEY, CONTROL    // Ctrl+X  — Вырезать
+    "C",    IDM_EDIT_COPY,      VIRTKEY, CONTROL    // Ctrl+C  — Копировать
+    "V",    IDM_EDIT_PASTE,     VIRTKEY, CONTROL    // Ctrl+V  — Вставить
+    VK_F1,  IDM_HELP_HELP,      VIRTKEY             // F1      — Помощь
+END
+
+// ============================================================
+// ТАБЛИЦА СТРОК (подсказки для элементов меню)
+// Идентификаторы совпадают с IDM_* — LoadString по LOWORD(wParam)
+// ============================================================
+STRINGTABLE
+BEGIN
+    IDM_FILE_NEW        "Создать новый документ"
+    IDM_FILE_OPEN       "Открыть существующий документ"
+    IDM_FILE_CLOSEDOC   "Закрыть текущий документ"
+    IDM_FILE_EXIT       "Завершить работу приложения"
+
+    IDM_EDIT_SELECT     "Выделить всё содержимое"
+    IDM_EDIT_CUT        "Вырезать выделенный фрагмент"
+    IDM_EDIT_COPY       "Копировать выделенный фрагмент"
+    IDM_EDIT_PASTE      "Вставить из буфера обмена"
+
+    IDM_HELP_HELP       "Открыть справку"
+    IDM_HELP_ABOUT      "Информация о программе"
+END

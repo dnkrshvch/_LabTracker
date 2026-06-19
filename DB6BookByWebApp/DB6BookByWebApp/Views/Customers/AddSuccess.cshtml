@@ -1,0 +1,43 @@
+﻿@{
+    ViewData["Title"] = "Клиент добавлен";
+    Layout = "_Layout";
+}
+@model DB6BookByWebApp.Models.Customer
+
+<style>
+    .success-box {
+        background-color: #e8f5e9;
+        border: 1px solid #4CAF50;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 20px 0;
+    }
+</style>
+
+<h2>Клиент успешно добавлен в базу данных!</h2>
+
+<div class="success-box">
+    <h3>Введенные данные:</h3>
+    <p><strong>Имя:</strong> @Model.FirstName</p>
+    <p><strong>Фамилия:</strong> @Model.LastName</p>
+    <p><strong>Email:</strong> @Model.Email</p>
+    <p><strong>Телефон:</strong> @Model.Phone</p>
+    <p><strong>Адрес:</strong> @Model.Address</p>
+</div>
+
+<div>
+    <a href="/Customer/Add" class="btn">Добавить еще клиента</a>
+    <a href="/Customer/Index" class="btn" style="background-color: #2196F3;">Список клиентов</a>
+</div>
+
+<style>
+    .btn {
+        display: inline-block;
+        padding: 10px 20px;
+        background-color: #4CAF50;
+        color: white;
+        text-decoration: none;
+        border-radius: 4px;
+        margin-right: 10px;
+    }
+</style>

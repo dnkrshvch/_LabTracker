@@ -1,0 +1,128 @@
+﻿@{
+    ViewData["Title"] = "Поиск клиентов";
+    Layout = "_Layout";
+}
+@model IEnumerable<DB6BookByWebApp.Models.Customer>
+
+<style>
+    .search-box {
+        max-width: 500px;
+        margin: 0 auto 30px;
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    select, input {
+        padding: 8px;
+        margin: 10px 0;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    button {
+        background-color: #4CAF50;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    .result-box {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .customer-item {
+        border-bottom: 1px solid #ddd;
+        padding: 15px;
+        margin: 10px 0;
+    }
+
+    .error {
+        color: red;
+        padding: 10px;
+        background: #ffebee;
+        border-left: 3px solid red;
+    }
+
+    .count {
+        background-color: #e3f2fd;
+        padding: 10px;
+        border-radius: 4px;
+        margin-bottom: 20px;
+    }
+</style>
+
+<h2>Поиск клиентов в каталоге</h2>
+
+<!-- Форма поиска (всегда показывается) -->
+<div class="search-box">
+    <form method="post" action="/Customers/Search">
+        <div>
+            <label>Выберите параметр поиска:</label><br>
+            <select name="searchtype">
+                <option value="first_name">Имя</option>
+                <option value="last_name">Фамилия</option>
+                <option value="email">Email</option>
+            </select>
+        </div>
+        <div>
+            <label>Введите параметры поиска:</label><br>
+            <input name="searchterm" type="text" value="@ViewBag.SearchTerm" required />
+        </div>
+        <div>
+            <button type="submit">Найти клиента</button>
+        </div>
+    </form>
+</div>
+
+<!-- Результаты поиска (показываются, если был поиск) -->
+@if (ViewBag.HasSearched == true)
+{
+    <div class="result-box">
+        <h3>Результаты поиска</h3>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="error">@ViewBag.Error</div>
+        }
+        else
+        {
+            <div class="count">
+                <strong>Количество найденных клиентов: @Model.Count()</strong>
+                <br>
+                <small>Параметр поиска: @ViewBag.SearchType | Искомое значение: @ViewBag.SearchTerm</small>
+            </div>
+
+            @if (Model.Any())
+            {
+                int i = 0;
+                foreach (var customer in Model)
+                {
+                    i++;
+                    <div class="customer-item">
+                        <p><strong>@i. @customer.LastName @customer.FirstName</strong></p>
+                        <p>Email: @customer.Email</p>
+                        @if (!string.IsNullOrEmpty(customer.Phone))
+                        {
+                            <p>Телефон: @customer.Phone</p>
+                        }
+                        @if (!string.IsNullOrEmpty(customer.Address))
+                        {
+                            <p>Адрес: @customer.Address</p>
+                        }
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="error">Клиенты не найдены. Попробуйте изменить критерии поиска.</div>
+            }
+        }
+    </div>
+}

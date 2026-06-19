@@ -1,0 +1,130 @@
+﻿@{
+    ViewData["Title"] = "Детали книги";
+    Layout = "_Layout";
+}
+@model DB6BookByWebApp.Models.Book
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Информация о книге - BookBy</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #333;
+            border-bottom: 2px solid #4CAF50;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .book-info {
+            margin: 20px 0;
+        }
+
+        .info-row {
+            margin: 15px 0;
+            padding: 10px;
+            border-bottom: 1px solid;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #4CAF50;
+            display: inline-block;
+            width: 120px;
+        }
+
+        .value {
+            color: #333;
+            font-size: 16px;
+        }
+
+        .price {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2e7d32;
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #4CAF50;
+            text-decoration: none;
+            padding: 10px 20px;
+            border: 1px solid #4CAF50;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+            .back-link:hover {
+                background-color: #4CAF50;
+            }
+
+        .error {
+            color: #c62828;
+            padding: 15px;
+            border-radius: 4px;
+            border-left: 4px solid #c62828;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Информация о книге</h2>
+
+        @if (Model != null)
+        {
+            <div class="book-info">
+                <div class="info-row">
+                    <span class="label">ISBN:</span>
+                    <span class="value">@Model.Isbn</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Автор:</span>
+                    <span class="value">@Model.Author</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Название:</span>
+                    <span class="value">@Model.Title</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">ID книги:</span>
+                    <span class="value">@Model.Id</span>
+                </div>
+            </div>
+
+            <div class="price">
+                Цена: @Model.Price.ToString("C")
+            </div>
+        }
+        else
+        {
+            <div class="error">
+                Книга не найдена в базе данных.
+            </div>
+        }
+
+        <div>
+            <a href="/Books/Index" class="back-link">Назад к списку книг</a>
+        </div>
+    </div>
+</body>
+</html>

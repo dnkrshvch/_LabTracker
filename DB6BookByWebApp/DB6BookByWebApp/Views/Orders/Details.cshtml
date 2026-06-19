@@ -1,0 +1,118 @@
+﻿@{
+    ViewData["Title"] = "Детали заказа";
+    Layout = "_Layout";
+}
+@model DB6BookByWebApp.Models.OrderViewModel
+
+<style>
+    .info-card {
+        background-color: white;
+        border-radius: 8px;
+        padding: 20px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .info-row {
+        margin: 15px 0;
+        padding: 10px;
+        border-bottom: 1px solid #eee;
+    }
+
+    .label {
+        font-weight: bold;
+        color: #4CAF50;
+        display: inline-block;
+        width: 120px;
+    }
+
+    .items-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+
+    .items-table th {
+        background-color: #4CAF50;
+        color: white;
+        padding: 10px;
+        text-align: left;
+    }
+
+    .items-table td {
+        padding: 8px;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .back-link {
+        display: inline-block;
+        margin-top: 20px;
+        color: #4CAF50;
+        text-decoration: none;
+        padding: 10px 20px;
+        border: 1px solid #4CAF50;
+        border-radius: 4px;
+    }
+
+    .back-link:hover {
+        background-color: #4CAF50;
+        color: white;
+    }
+</style>
+
+<h2>Детали заказа #@Model.Id</h2>
+
+@if (Model != null)
+{
+    <div class="info-card">
+        <div class="info-row">
+            <span class="label">Покупатель:</span>
+            <span>@Model.CustomerName</span>
+        </div>
+        <div class="info-row">
+            <span class="label">Дата заказа:</span>
+            <span>@Model.OrderDate.ToString("dd.MM.yyyy")</span>
+        </div>
+        <div class="info-row">
+            <span class="label">Статус:</span>
+            <span>@Model.Status</span>
+        </div>
+        <div class="info-row">
+            <span class="label">Общая сумма:</span>
+            <span style="font-weight: bold; color: #2e7d32;">@Model.TotalAmount.ToString("C")</span>
+        </div>
+
+        @if (Model.Items != null && Model.Items.Any())
+        {
+            <h3>Товары в заказе:</h3>
+            <table class="items-table">
+                <thead>
+                    <tr>
+                        <th>Название</th>
+                        <th>ISBN</th>
+                        <th>Количество</th>
+                        <th>Цена</th>
+                        <th>Сумма</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Items)
+                    {
+                        <tr>
+                            <td>@item.BookTitle</td>
+                            <td>@item.BookIsbn</td>
+                            <td>@item.Quantity</td>
+                            <td>@item.Price.ToString("C")</td>
+                            <td>@item.Subtotal.ToString("C")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+}
+else
+{
+    <div class="error">Заказ не найден</div>
+}
+
+<a href="/Orders/Index" class="back-link">Назад к списку</a>

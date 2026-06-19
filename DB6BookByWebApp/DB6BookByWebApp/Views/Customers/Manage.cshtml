@@ -1,0 +1,124 @@
+﻿@{
+    ViewData["Title"] = "Управление клиентами";
+    Layout = "_Layout";
+}
+@model IEnumerable<DB6BookByWebApp.Models.Customer>
+
+<style>
+    .action-buttons {
+        display: flex;
+        gap: 10px;
+    }
+
+    .btn-delete {
+        background-color: #f44336;
+        color: white;
+        padding: 5px 10px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    .btn-edit {
+        background-color: #2196F3;
+        color: white;
+        padding: 5px 10px;
+        text-decoration: none;
+        border-radius: 4px;
+        display: inline-block;
+    }
+
+    .btn-delete:hover {
+        background-color: #d32f2f;
+    }
+
+    .btn-edit:hover {
+        background-color: #1976D2;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th, td {
+        border: 1px solid #ddd;
+        padding: 8px;
+        text-align: left;
+    }
+
+    th {
+        background-color: #4CAF50;
+        color: white;
+    }
+
+    .success {
+        background-color: #e8f5e9;
+        color: #2e7d32;
+        padding: 10px;
+        border-radius: 4px;
+        margin-bottom: 15px;
+    }
+
+    .error {
+        background-color: #ffebee;
+        color: #c62828;
+        padding: 10px;
+        border-radius: 4px;
+        margin-bottom: 15px;
+    }
+</style>
+
+<h2>Управление клиентами</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="success">@TempData["Success"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="error">@TempData["Error"]</div>
+}
+
+@if (Model != null && Model.Any())
+{
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Имя</th>
+                <th>Фамилия</th>
+                <th>Email</th>
+                <th>Телефон</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var customer in Model)
+            {
+                <tr>
+                    <td>@customer.Id</td>
+                    <td>@customer.FirstName</td>
+                    <td>@customer.LastName</td>
+                    <td>@customer.Email</td>
+                    <td>@customer.Phone</td>
+                    <td class="action-buttons">
+                        <a href="/Customers/Edit/@customer.Id" class="btn-edit">Изменить</a>
+                        <form action="/Customers/Delete" method="post" style="display: inline;">
+                            <input type="hidden" name="id" value="@customer.Id" />
+                            <button type="submit" class="btn-delete" onclick="return confirm('Вы уверены, что хотите удалить клиента @customer.FirstName @customer.LastName?')">Удалить</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="error">В базе данных нет клиентов.</div>
+}
+
+<div style="margin-top: 20px;">
+    <a href="/Customers/Index" class="btn-edit" style="background-color: #4CAF50;">Назад к списку</a>
+</div>

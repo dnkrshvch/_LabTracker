@@ -1,0 +1,53 @@
+﻿@{
+    ViewData["Title"] = "Поиск книги";
+    Layout = "_Layout";
+}
+
+<style>
+    .search-box {
+        max-width: 500px;
+        margin: 0 auto;
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    select, input {
+        padding: 8px;
+        margin: 10px 0;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    button {
+        background-color: #4CAF50;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+</style>
+
+<h2>Поиск книги в каталоге</h2>
+
+<div class="search-box">
+    <form method="post" action="/Books/Search">
+        <div>
+            <label>Выберите параметр поиска:</label><br>
+            <select name="searchtype">
+                <option value="author">Автор</option>
+                <option value="title">Название</option>
+                <option value="isbn">ISBN</option>
+            </select>
+        </div>
+        <div>
+            <label>Введите параметры поиска:</label><br>
+            <input name="searchterm" type="text" required />
+        </div>
+        <div>
+            <button type="submit">Найти</button>
+        </div>
+    </form>
+</div>

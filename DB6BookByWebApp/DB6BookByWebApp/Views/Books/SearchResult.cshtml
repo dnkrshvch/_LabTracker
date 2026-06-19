@@ -1,0 +1,79 @@
+﻿@{
+    ViewData["Title"] = "Результаты поиска";
+    Layout = "_Layout";
+}
+@model IEnumerable<DB6BookByWebApp.Models.Book>
+
+<style>
+    .result-box {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .book-item {
+        border-bottom: 1px solid #ddd;
+        padding: 15px;
+        margin: 10px 0;
+    }
+
+        .book-item:hover {
+            background-color: #f9f9f9;
+        }
+
+    .error {
+        color: red;
+        padding: 10px;
+        background: #ffebee;
+        border-left: 3px solid red;
+    }
+
+    .count {
+        background-color: #e3f2fd;
+        padding: 10px;
+        border-radius: 4px;
+        margin-bottom: 20px;
+    }
+</style>
+
+<h2>Результаты поиска книги</h2>
+
+<div class="result-box">
+    @if (ViewBag.Error != null)
+    {
+        <div class="error">@ViewBag.Error</div>
+    }
+    else
+    {
+        <div class="count">
+            <strong>Количество найденных книг: @Model.Count()</strong>
+            <br>
+            <small>Параметр поиска: @ViewBag.SearchType | Искомое значение: @ViewBag.SearchTerm</small>
+        </div>
+
+        @if (Model.Any())
+        {
+            int i = 0;
+            foreach (var book in Model)
+            {
+                i++;
+                <div class="book-item">
+                    <p><strong>@i. Название: @book.Title</strong></p>
+                    <p>Автор: @book.Author</p>
+                    <p>ISBN: @book.Isbn</p>
+                    <p>Цена: @book.Price.ToString("C")</p>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="error">Книги не найдены. Попробуйте изменить критерии поиска.</div>
+        }
+    }
+
+    <div style="margin-top: 20px;">
+        <a href="/Books/Search" style="color: #4CAF50;">Новый поиск</a> |
+        <a href="/Books/Index" style="color: #4CAF50;">Список всех книг</a>
+    </div>
+</div>
