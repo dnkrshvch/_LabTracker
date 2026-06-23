@@ -125,21 +125,12 @@ void Cls_OnCommand(HWND hWnd, int id, HWND hwndCtl, UINT codeNotify)
 
 	case IDM_VIEW_CTL:
 	{
-		// Сбрасываем счётчик перед открытием диалога
 		g_strCount = 0;
 		INT_PTR res = DialogBoxW(hInst, MAKEINTRESOURCE(IDD_CONTROL_DIALOG), hWnd, ControlProc);
 		if (res == IDOK && g_strCount > 0)
 		{
-			// Отображаем введённые строки в главном окне через MessageBox
-			WCHAR msg[4096] = L"Saved strings:\n";
-			for (int i = 0; i < g_strCount; i++)
-			{
-				wcscat_s(msg, g_strings[i]);
-				wcscat_s(msg, L"\n");
-			}
-			MessageBoxW(hWnd, msg, L"Result", MB_OK | MB_ICONINFORMATION);
-			// При необходимости вызовите InvalidateRect(hWnd, nullptr, TRUE)
-			// и рисуйте строки в Cls_OnPaint
+			InvalidateRect(hWnd, nullptr, TRUE);
+			UpdateWindow(hWnd);
 		}
 		break;
 	}

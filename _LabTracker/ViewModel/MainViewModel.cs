@@ -214,6 +214,9 @@ namespace _LabTracker.ViewModel
                     new TaskItem { Title = "#2 Обработка сообщений в Windows-приложении с графическим интерфейсом", Number = "SP2" },
                     new TaskItem { Title = "#3 Индивидуальное задание. Вариант 4.", Number = "SP3" },
                     new TaskItem { Title = "#4 Ресурсы Windows-приложений, создание и подключение ресурса меню", Number = "SP4" },
+                    new TaskItem { Title = "#5 Ресурсы Windows-приложений, создание и подключение ресурса меню", Number = "SP5" },
+                    new TaskItem { Title = "#6 Обработка сообщений мыши и клавиатуры", Number = "SP61" },
+                    new TaskItem { Title = "#6 Обработка сообщений мыши и клавиатуры. Дополнительное задание", Number = "SP62" },
                 },
                 Lectures = new()
                 {
@@ -227,6 +230,7 @@ namespace _LabTracker.ViewModel
                 {
                     new TaskItem { Title = "#3 Индивидуальное задание. Вариант 4.", Number = "SPZ3" },
                     new TaskItem { Title = "#4 Ресурсы Windows-приложений, создание и подключение ресурса меню", Number = "SPZ4" },
+                    new TaskItem { Title = "#6 Обработка сообщений мыши и клавиатуры", Number = "SPZ6" },
                 },
                 Reports = new()
                 {

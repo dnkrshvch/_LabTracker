@@ -69,6 +69,10 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "SP4Resources_desc", "SP4Res
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "SP5ModalWindow", "SP5ModalWindow\SP5ModalWindow.vcxproj", "{5040D2D7-09CB-4EDB-8729-CBB5162BA9C3}"
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "SP6KeyboardMessage", "SP6KeyboardMessage\SP6KeyboardMessage.vcxproj", "{F5FBE066-D53E-4188-81DC-EA5DB318A06B}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "SP6_1KeyboardMessage", "SP6_1KeyboardMessage\SP6_1KeyboardMessage.vcxproj", "{F8C48510-EEB0-4A3F-A981-736811F2F46B}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -475,6 +479,30 @@ Global
 		{5040D2D7-09CB-4EDB-8729-CBB5162BA9C3}.Release|x64.Build.0 = Release|x64
 		{5040D2D7-09CB-4EDB-8729-CBB5162BA9C3}.Release|x86.ActiveCfg = Release|Win32
 		{5040D2D7-09CB-4EDB-8729-CBB5162BA9C3}.Release|x86.Build.0 = Release|Win32
+		{F5FBE066-D53E-4188-81DC-EA5DB318A06B}.Debug|Any CPU.ActiveCfg = Debug|x64
+		{F5FBE066-D53E-4188-81DC-EA5DB318A06B}.Debug|Any CPU.Build.0 = Debug|x64
+		{F5FBE066-D53E-4188-81DC-EA5DB318A06B}.Debug|x64.ActiveCfg = Debug|x64
+		{F5FBE066-D53E-4188-81DC-EA5DB318A06B}.Debug|x64.Build.0 = Debug|x64
+		{F5FBE066-D53E-4188-81DC-EA5DB318A06B}.Debug|x86.ActiveCfg = Debug|Win32
+		{F5FBE066-D53E-4188-81DC-EA5DB318A06B}.Debug|x86.Build.0 = Debug|Win32
+		{F5FBE066-D53E-4188-81DC-EA5DB318A06B}.Release|Any CPU.ActiveCfg = Release|x64
+		{F5FBE066-D53E-4188-81DC-EA5DB318A06B}.Release|Any CPU.Build.0 = Release|x64
+		{F5FBE066-D53E-4188-81DC-EA5DB318A06B}.Release|x64.ActiveCfg = Release|x64
+		{F5FBE066-D53E-4188-81DC-EA5DB318A06B}.Release|x64.Build.0 = Release|x64
+		{F5FBE066-D53E-4188-81DC-EA5DB318A06B}.Release|x86.ActiveCfg = Release|Win32
+		{F5FBE066-D53E-4188-81DC-EA5DB318A06B}.Release|x86.Build.0 = Release|Win32
+		{F8C48510-EEB0-4A3F-A981-736811F2F46B}.Debug|Any CPU.ActiveCfg = Debug|x64
+		{F8C48510-EEB0-4A3F-A981-736811F2F46B}.Debug|Any CPU.Build.0 = Debug|x64
+		{F8C48510-EEB0-4A3F-A981-736811F2F46B}.Debug|x64.ActiveCfg = Debug|x64
+		{F8C48510-EEB0-4A3F-A981-736811F2F46B}.Debug|x64.Build.0 = Debug|x64
+		{F8C48510-EEB0-4A3F-A981-736811F2F46B}.Debug|x86.ActiveCfg = Debug|Win32
+		{F8C48510-EEB0-4A3F-A981-736811F2F46B}.Debug|x86.Build.0 = Debug|Win32
+		{F8C48510-EEB0-4A3F-A981-736811F2F46B}.Release|Any CPU.ActiveCfg = Release|x64
+		{F8C48510-EEB0-4A3F-A981-736811F2F46B}.Release|Any CPU.Build.0 = Release|x64
+		{F8C48510-EEB0-4A3F-A981-736811F2F46B}.Release|x64.ActiveCfg = Release|x64
+		{F8C48510-EEB0-4A3F-A981-736811F2F46B}.Release|x64.Build.0 = Release|x64
+		{F8C48510-EEB0-4A3F-A981-736811F2F46B}.Release|x86.ActiveCfg = Release|Win32
+		{F8C48510-EEB0-4A3F-A981-736811F2F46B}.Release|x86.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

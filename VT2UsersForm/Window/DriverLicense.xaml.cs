@@ -77,5 +77,10 @@ namespace VT2UsersForm
             if (dialog.ShowDialog() == false) return;
             driver.UriImage = dialog.FileName;
         }
+
+        private void Name_TextChanged(object sender, System.Windows.Controls.TextChangedEventArgs e)
+        {
+
+        }
     }
 }
