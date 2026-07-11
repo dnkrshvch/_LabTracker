@@ -1,0 +1,52 @@
+﻿<Window x:Class="VT6Multithreading.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:thrd="clr-namespace:System.ComponentModel;assembly=System"
+        xmlns:local="clr-namespace:VT6Multithreading"
+        mc:Ignorable="d"
+        Title="Threads" Height="460" 
+        Width="800" FontFamily="Lucida Bright" 
+        FontSize="13">
+    <Window.Resources>
+        <thrd:BackgroundWorker x:Key="worker" DoWork="BackgroundWorker_DoWork"
+                               RunWorkerCompleted="BackgroundWorker_RunWorkerCompleted"
+                               WorkerReportsProgress="True"/>
+    </Window.Resources>
+    <DockPanel Background="#ADD8E6">
+        <ProgressBar x:Name="Bar" Height="40" DockPanel.Dock="Bottom"/>
+        <StackPanel>
+            <Label Content="Результат: "/>
+            <ListBox x:Name="listBox" Width="500" Height="350" FontSize="12"
+                     Grid.Row="1" Background="#B0E0E6" HorizontalAlignment="Left"/>
+            <Label Content="Прогресс: " Grid.Row="2"/>
+        </StackPanel>
+        <StackPanel>
+            <Button x:Name="BtnParams" 
+                    Background="#623821" 
+                    Foreground="#d3c265" 
+                    Content="Параметры"
+                    Margin="20"
+                    Click="BtnParams_Click"/>
+            <Button x:Name="BtnD" 
+                    Background="#623821" 
+                    Foreground="#d3c265" 
+                    Content="Dispatcher"
+                    Margin="20"
+                    Click="BtnD_Click"/>
+            <Button x:Name="BtnW" 
+                    Background="#623821" 
+                    Foreground="#d3c265" 
+                    Content="BackgroundWorker"
+                    Margin="20"
+                    Click="BtnW_Click"/>
+            <Button x:Name="BtnA" 
+                    Background="#623821" 
+                    Foreground="#d3c265" 
+                    Content="Async"
+                    Margin="20"
+                    Click="BtnA_Click"/>
+        </StackPanel>
+    </DockPanel>
+</Window>

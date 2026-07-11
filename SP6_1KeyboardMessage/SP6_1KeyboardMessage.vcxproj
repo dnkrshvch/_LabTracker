@@ -126,18 +126,18 @@
   <ItemGroup>
     <ClInclude Include="framework.h" />
     <ClInclude Include="Resource.h" />
-    <ClInclude Include="SP6_1KeyboardMessage.h" />
+    <ClInclude Include="SP62KeyboardMessage.h" />
     <ClInclude Include="targetver.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="SP6_1KeyboardMessage.cpp" />
+    <ClCompile Include="SP62KeyboardMessage.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ResourceCompile Include="SP6_1KeyboardMessage.rc" />
+    <ResourceCompile Include="SP62KeyboardMessage.rc" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="small.ico" />
-    <Image Include="SP6_1KeyboardMessage.ico" />
+    <Image Include="SP62KeyboardMessage.ico" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

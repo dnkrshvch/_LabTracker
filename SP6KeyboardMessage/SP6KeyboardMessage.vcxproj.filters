@@ -24,17 +24,17 @@
     <ClInclude Include="Resource.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="SP6KeyboardMessage.h">
+    <ClInclude Include="SP61KeyboardMessage.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="SP6KeyboardMessage.cpp">
+    <ClCompile Include="SP61KeyboardMessage.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ResourceCompile Include="SP6KeyboardMessage.rc">
+    <ResourceCompile Include="SP61KeyboardMessage.rc">
       <Filter>Resource Files</Filter>
     </ResourceCompile>
   </ItemGroup>
@@ -42,7 +42,7 @@
     <Image Include="small.ico">
       <Filter>Resource Files</Filter>
     </Image>
-    <Image Include="SP6KeyboardMessage.ico">
+    <Image Include="SP61KeyboardMessage.ico">
       <Filter>Resource Files</Filter>
     </Image>
   </ItemGroup>

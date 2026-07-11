@@ -127,7 +127,8 @@ void km_OnDestroy(HWND hwnd)
 	PostQuitMessage(0);
 }
 
-void km_OnChar(HWND hwnd, UINT ch, int cRepeat)
+// Нажата символьная или цифровая клавиша
+void km_OnChar(HWND hwnd, UINT ch, int cRepeat) 
 {
 	TCHAR S[100]; //Буфер для формирования выводимой строки(100 байт)
 	HDC DC = GetDC(hwnd);//Получаем контекст устройства отображения
@@ -139,7 +140,7 @@ void km_OnChar(HWND hwnd, UINT ch, int cRepeat)
 	ReleaseDC(hwnd, DC);//Освобождаем контекст
 }
 
-//=== ���������� ��������� WM_KEYUP,WM_KEYDOWN =======================//
+//Отпущена клавиша
 void km_OnKey(HWND hwnd, UINT vk, BOOL fDown, int cRepeat, UINT flags)
 {
 	TCHAR S[100];
@@ -159,7 +160,8 @@ void km_OnKey(HWND hwnd, UINT vk, BOOL fDown, int cRepeat, UINT flags)
 }
 
 
-//=== ���������� ��������� WM_LBUTTONDOWN, WM_LBUTTONDBLCLK ==========//
+// Нажата левая клавиша мыши в клиентской 
+// области окна
 void km_OnLButtonDown(HWND hwnd, BOOL fDoubleClick, int x,
 	int y, UINT keyFlags)
 {
@@ -173,7 +175,7 @@ void km_OnLButtonDown(HWND hwnd, BOOL fDoubleClick, int x,
 	{
 		fDraw = TRUE;
 		MoveToEx(g_hDC, x, y, NULL);
-		SetCapture(hwnd);
+		SetCapture(hwnd); // Захват ввода мыши 
 
 		wsprintf(S, TEXT("WM_LBUTTONDOWN ==> Db = %d x = %d y = %d Flags = %d "),
 			fDoubleClick, x, y, keyFlags);
@@ -183,7 +185,7 @@ void km_OnLButtonDown(HWND hwnd, BOOL fDoubleClick, int x,
 	ReleaseDC(hwnd, DC);
 }
 
-//=== ���������� ��������� WM_LBUTTONUP ==============================//
+//Отпущена левая клавиша мыши в клиентской области окна
 void km_OnLButtonUp(HWND hwnd, int x, int y, UINT keyFlags)
 {
 	TCHAR S[100];
@@ -241,7 +243,7 @@ void km_OnMouseMove(HWND hwnd, int x, int y, UINT keyFlags, LPARAM lParam)
 
 
 
-//=== ���������� ��������� WM_SYSKEYDOWN � WM_SYSKEYUP ===============//
+// Отпущена клавиша Alt
 void km_OnSysKey(HWND hwnd, UINT vk, BOOL fDown, int cRepeat, UINT flags)
 {
 	TCHAR S[100];
@@ -289,7 +291,7 @@ void km_OnPaint(HWND hwnd)
 
 	HDC PaintDC = BeginPaint(hwnd, &PaintStruct);
 	SetBkColor(PaintDC, GetSysColor(COLOR_WINDOW));
-	GetClientRect(hwnd, &Rect);
+	GetClientRect(hwnd, &Rect); 
 	DrawText(PaintDC, lpszTitle1, -1, &Rect, DT_CENTER);
 
 	Rect.top = 20;
