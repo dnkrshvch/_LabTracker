@@ -2,7 +2,7 @@
 using System.Data;
 using System.Windows;
 
-namespace VT8EntityFramework
+namespace VT8EnitityFramework
 {
     /// <summary>
     /// Interaction logic for App.xaml

@@ -1,0 +1,87 @@
+﻿// Microsoft Visual C++ generated resource script.
+//
+#include "Resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+#include "windows.h"
+#undef APSTUDIO_READONLY_SYMBOLS
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+LANGUAGE LANG_NEUTRAL, SUBLANG_NEUTRAL
+#pragma code_page(1251)
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Icon
+//
+
+IDI_SP7GRAPHICOUTPUT   ICON                    "SP7GraphicOutput.ico"
+IDI_SMALL               ICON                    "small.ico"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Bitmap
+//
+
+IDB_IMAGE1              BITMAP                  "image1.bmp"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Menu
+//
+
+IDC_SP7GRAPHICOUTPUT MENU
+BEGIN
+    POPUP "&Lab"
+    BEGIN
+        MENUITEM "Text and figure",    IDM_DRAW_TEXTFIGURE
+        MENUITEM SEPARATOR
+        MENUITEM "Save to metafile",   IDM_METAFILE_SAVE
+        MENUITEM "Play metafile",      IDM_METAFILE_PLAY
+        MENUITEM SEPARATOR
+        MENUITEM "Show image (resource)", IDM_SHOW_IMAGE
+        MENUITEM SEPARATOR
+        MENUITEM "E&xit",                      IDM_EXIT
+    END
+    POPUP "&Help"
+    BEGIN
+        MENUITEM "&About...",                  IDM_ABOUT
+    END
+END
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_ABOUTBOX DIALOGEX 0, 0, 240, 90
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "About"
+FONT 8, "MS Shell Dlg"
+BEGIN
+    ICON            IDI_SP7GRAPHICOUTPUT,IDC_STATIC,14,14,21,20
+    LTEXT           "SP7 GraphicOutput - LB7 (Graphics output), variant 4",IDC_STATIC,45,14,180,16
+    LTEXT           "Bityukova Diana Igorevna",IDC_STATIC,45,36,180,8
+    DEFPUSHBUTTON   "OK",IDOK,183,69,50,14,WS_GROUP
+END
+
+IDD_IMAGEDLG DIALOGEX 0, 0, 340, 270
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Image from resource"
+FONT 8, "MS Shell Dlg"
+BEGIN
+    DEFPUSHBUTTON   "Close",IDOK,283,249,50,14
+END
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE
+BEGIN
+    IDS_APP_TITLE           "SP7 GraphicOutput - LB7"
+    IDC_SP7GRAPHICOUTPUT    "SP7GRAPHICOUTPUT"
+END
+
+#endif
