@@ -1,0 +1,76 @@
+#include "resource.h"
+#include <windows.h>
+
+LANGUAGE LANG_RUSSIAN, SUBLANG_DEFAULT
+
+// Строки
+STRINGTABLE
+BEGIN
+    IDS_APP_TITLE           "Thread_LB Bitiukova D.I. 50322"
+    IDC_THREAD_LB           "THREAD_LB"
+END
+
+IDC_THREAD_LB MENU
+BEGIN
+    POPUP "&Thread 1"
+    BEGIN
+        MENUITEM "&Create Thread",                  IDM_T1_CREATE
+        MENUITEM "&Create Suspended Thread",        IDM_T1_CREATE_SUSPENDED
+        MENUITEM SEPARATOR
+        MENUITEM "&Suspend Thread",                 IDM_T1_SUSPEND
+        MENUITEM "&Resume Thread",                  IDM_T1_RESUME
+        MENUITEM SEPARATOR
+        MENUITEM "&Terminate Thread",               IDM_T1_TERMINATE
+        MENUITEM SEPARATOR
+        MENUITEM "&Increase Priority",              IDM_T1_PRIO_UP
+        MENUITEM "&Decrease Priority",              IDM_T1_PRIO_DOWN
+    END
+    POPUP "&Thread 2"
+    BEGIN
+        MENUITEM "&Create Thread",                  IDM_T2_CREATE
+        MENUITEM "&Create Suspended Thread",           IDM_T2_CREATE_SUSPENDED
+        MENUITEM SEPARATOR
+        MENUITEM "&Suspend Thread",             IDM_T2_SUSPEND
+        MENUITEM "&Resume Thread",        IDM_T2_RESUME
+        MENUITEM SEPARATOR
+        MENUITEM "&Terminate Thread",                IDM_T2_TERMINATE
+        MENUITEM SEPARATOR
+        MENUITEM "&Increase Priority",             IDM_T2_PRIO_UP
+        MENUITEM "&Decrease Priority",             IDM_T2_PRIO_DOWN
+    END
+    POPUP "&Thread Information"
+    BEGIN
+        MENUITEM "&Primary Thread",                 IDM_INFO_PRIMARY
+        MENUITEM "Thread &1",                         IDM_INFO_T1
+        MENUITEM "Thread &2",                         IDM_INFO_T2
+    END
+    POPUP "&Help"
+    BEGIN
+        MENUITEM "&About...",                  IDM_ABOUT
+    END
+END
+
+// Диалог "О программе"
+
+IDD_ABOUTBOX DIALOGEX 0, 0, 200, 62
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "About"
+FONT 8, "MS Shell Dlg"
+BEGIN
+    LTEXT           "Thread_LB, Version 1.0",IDC_STATIC,14,14,140,8,SS_NOPREFIX
+    LTEXT           "Win32 API Thread Management",IDC_STATIC,14,26,160,8
+    DEFPUSHBUTTON   "OK",IDOK,143,41,50,14,WS_GROUP
+END
+
+// Диалог "Информация о потоке" (п.3.8 задания) - список (LISTBOX),
+// заполняется в WM_INITDIALOG на основании индекса потока, переданного
+// через DialogBoxParam.
+
+IDD_THREADINFO DIALOGEX 0, 0, 240, 160
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Thread Information"
+FONT 8, "MS Shell Dlg"
+BEGIN
+    LISTBOX         IDC_LIST_THREADINFO,7,7,226,120,LBS_NOTIFY | LBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_BORDER
+    DEFPUSHBUTTON   "Close",IDOK,90,136,60,14
+END
