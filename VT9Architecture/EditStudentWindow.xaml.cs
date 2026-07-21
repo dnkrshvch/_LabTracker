@@ -42,7 +42,7 @@ namespace VT9Architecture
             set { SetValue(ImagePassProperty, value); }
         }
         public static readonly DependencyProperty ImagePassProperty =
-                DependencyProperty.Register("HasDiscount", typeof(string),
+                DependencyProperty.Register("ImagePass", typeof(string),
                     typeof(EditStudentWindow), new PropertyMetadata(default(string)));
         #endregion
         private ICommand _selectedImageCommand;

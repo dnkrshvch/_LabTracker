@@ -3,14 +3,14 @@ using VT9ArchitectureDomain.Interfaces;
 
 namespace VT9ArchitectureData
 {
-    public class EfUnitOfWork : IUnitOfWork
+    public class TestUnitOfWork : IUnitOfWork
     {
         private IRepository<Group> _groupRepository;
         private IRepository<Student> _studentRepository;
         private List<Group> _groups;
         private List<Student> _students;
 
-        public EfUnitOfWork(string connString)
+        public TestUnitOfWork(string connString)
         {
             _groups = new List<Group>();
             _students = new List<Student>();
@@ -32,3 +32,4 @@ namespace VT9ArchitectureData
         }
     }
 }
+    

@@ -8,7 +8,7 @@ using VT9ArchitectureDomain.Entities;
 
 namespace VT9Architecture.ViewModels
 {
-    public class MainViewModel : ViewModelBase
+    public class MainViewModel : BaseViewModel
     {
         ManagerFactory factory;
         GroupManager groupManager;
@@ -79,12 +79,18 @@ namespace VT9Architecture.ViewModels
                 StudentName = dialog.StudentName,
                 DateOfBirth = dialog.DateOfBirth
             };
-            var fileName = Path.GetFileName(dialog.ImagePass);
-            student.ImageFileName = fileName;
-            groupManager.AddStudentToGroup(student,
-                _selectedGroup.GroupId, dialog.HasDiscount);
-            var target = Path.Combine(Directory.GetCurrentDirectory(), "Images", fileName);
-            File.Copy(dialog.ImagePass, target);
+
+            if (!string.IsNullOrWhiteSpace(dialog.ImagePass))
+            {
+                var fileName = Path.GetFileName(dialog.ImagePass);
+                student.ImageFileName = fileName;
+                var imageFolder = Path.Combine(Directory.GetCurrentDirectory(), "Images");
+                Directory.CreateDirectory(imageFolder);
+                var target = Path.Combine(imageFolder, fileName);
+                if (!File.Exists(target))
+                    File.Copy(dialog.ImagePass, target);
+            }
+            groupManager.AddStudentToGroup(student, _selectedGroup.GroupId, dialog.HasDiscount);
             Students.Add(student);
         }
         private Student _selectedStudent;
@@ -110,34 +116,80 @@ namespace VT9Architecture.ViewModels
             {
                 StudentName = _selectedStudent.StudentName,
                 DateOfBirth = _selectedStudent.DateOfBirth,
-                ImagePass = _selectedStudent.ImageFileName,
                 HasDiscount = _selectedGroup.BasePrice > _selectedStudent.IndividualPrice
             };
+            if (!string.IsNullOrWhiteSpace(_selectedStudent.ImageFileName))
+            {
+                dialog.ImagePass = Path.Combine(
+                    Directory.GetCurrentDirectory(),
+                    "Images",
+                    _selectedStudent.ImageFileName);
+            }
             if (dialog.ShowDialog() != true) return;
             //Путь к папке Images
-            var imageFolderPass = Path.Combine(Directory.GetCurrentDirectory(), "Images");
-            //если выбрано новое изображение
-            if (!_selectedStudent.ImageFileName.Equals(dialog.ImagePass))
+            var imageFolder = Path.Combine(Directory.GetCurrentDirectory(), "Images");
+            Directory.CreateDirectory(imageFolder);
+            var newImageName = string.IsNullOrWhiteSpace(dialog.ImagePass)
+                  ? null
+                  : Path.GetFileName(dialog.ImagePass);
+
+            if (_selectedStudent.ImageFileName != newImageName)
             {
-                //удалить старое фото
-                File.Delete(Path.Combine(imageFolderPass, _selectedStudent.ImageFileName));
-                //получить имя нового файла изображения
-                var newImage = Path.GetFileName(dialog.ImagePass);
-                //скопировать новый файл в папку Images
-                File.Copy(dialog.ImagePass, Path.Combine(imageFolderPass, newImage));
-                _selectedStudent.ImageFileName = newImage;
+                // удалить старое фото
+                if (!string.IsNullOrWhiteSpace(_selectedStudent.ImageFileName))
+                {
+                    var oldImage = Path.Combine(imageFolder, _selectedStudent.ImageFileName);
+
+                    if (File.Exists(oldImage))
+                        File.Delete(oldImage);
+                }
+
+                // скопировать новое фото
+                if (!string.IsNullOrWhiteSpace(dialog.ImagePass))
+                {
+                    var target = Path.Combine(imageFolder, newImageName);
+
+                    if (!File.Exists(target))
+                        File.Copy(dialog.ImagePass, target);
+
+                    _selectedStudent.ImageFileName = newImageName;
+                }
+                else
+                {
+                    _selectedStudent.ImageFileName = null;
+                }
             }
             //вычисление индивидуальной стоимости обучения
             _selectedStudent.IndividualPrice = dialog.HasDiscount
                 ? _selectedGroup.BasePrice * 0.8m
                 : _selectedGroup.BasePrice;
-            _selectedStudent.StudentName= dialog.StudentName;
+            _selectedStudent.StudentName = dialog.StudentName;
             _selectedStudent.DateOfBirth = dialog.DateOfBirth;
             studentManager.UpdateStudent(_selectedStudent);
             //обновить список студентов
             OnGetStudentExecuted(_selectedGroup.GroupId);
         }
+        private ICommand _deleteStudentCommand;
 
+        public ICommand DeleteStudentCommand =>
+            _deleteStudentCommand ??=
+                new RelayCommand(DeleteStudentCanExecute, OnDeleteStudentExecuted);
+
+        private bool DeleteStudentCanExecute(object p)
+        {
+            return _selectedStudent != null;
+        }
+
+        private void OnDeleteStudentExecuted(object p)
+        {
+            // удалить из БД
+            studentManager.DeleteStudent(_selectedStudent.StudentId);
+
+            // удалить из списка
+            Students.Remove(_selectedStudent);
+
+            _selectedStudent = null;
+        }
         #endregion
     }
 }

@@ -3,7 +3,7 @@ using System.Runtime.CompilerServices;
 
 namespace VT9Architecture.ViewModels
 {
-    public class ViewModelBase : INotifyPropertyChanged
+    public class BaseViewModel : INotifyPropertyChanged
     {
         public event PropertyChangedEventHandler PropertyChanged;
 

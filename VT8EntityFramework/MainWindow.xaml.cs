@@ -1,28 +1,17 @@
 ﻿using VT8EnitityFramework.Models;
 using System.Data.Entity;
-using System.Text;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace VT8EnitityFramework
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
     {
         EntityContext context;
         public MainWindow()
         {
             InitializeComponent();
-            context=new EntityContext();
+            context = new EntityContext();
             context.Students.Load();
             dGrid.ItemsSource = context.Students.Local.ToBindingList();
         }
@@ -31,11 +20,11 @@ namespace VT8EnitityFramework
         {
             Student student = new Student();
             WindowEdit windowEdit = new WindowEdit(student);
-            if(windowEdit.ShowDialog()==false)return;
+            if (windowEdit.ShowDialog() == false) return;
             context.Students.Add(student);
             context.SaveChanges();
             windowEdit.Close();
-                
+
         }
 
         private void btnDelete_Click(object sender, RoutedEventArgs e)
@@ -63,12 +52,12 @@ namespace VT8EnitityFramework
                 MessageBox.Show("Выберите одного студента");
                 return;
             }
-            Student student = dGrid.SelectedItems as Student;
+            Student student = (Student)dGrid.SelectedItem;
             WindowEdit windowEdit = new WindowEdit(student);
             if (windowEdit.ShowDialog() == false) return;
             var updatedStudent = windowEdit.EditedStudent;
             updatedStudent.Clone(ref student);
-            context.Entry(student).State= EntityState.Modified;
+            context.Entry(student).State = EntityState.Modified;
 
             context.SaveChanges();
 

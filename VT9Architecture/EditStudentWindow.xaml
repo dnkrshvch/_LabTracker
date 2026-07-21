@@ -57,13 +57,13 @@
         <TextBlock Grid.Column="0" Grid.Row="0" Text="ФИО: "/>
         <TextBlock Grid.Column="0" Grid.Row="1" Text="Дата рождения: "/>
         <TextBlock Grid.Column="0" Grid.Row="2" Text="Скидка: "/>
-        <TextBlock Grid.Column="1" Grid.Row="0" Text="{Binding StudentName}"/>
+        <TextBox Grid.Column="1" Grid.Row="0" Margin="2,15,2,15" Text="{Binding StudentName, UpdateSourceTrigger=PropertyChanged}"/>
         <DatePicker Grid.Column="1" Grid.Row="1" SelectedDate="{Binding DateOfBirth}"/>
         <CheckBox Grid.Column="1" Grid.Row="2" VerticalAlignment="Center" Margin="15"
                   IsChecked="{Binding HasDiscount}"/>
         <TextBlock Grid.Column="1" Grid.Row="3" Text="{Binding ImagePass}"/>
         <Button Grid.Column="1" Grid.Row="4" Content="Выбрать файл" Margin="10,5" Padding="15,0"
-                Command="{Binding SelectImageCommand}"/>
+                Command="{Binding SelectedImageCommand }"/>
         <GroupBox Header="Фото: " Grid.Column="0" Grid.Row="3" Grid.RowSpan="3">
             <Image Source="{Binding ImagePass, Converter={StaticResource ImageSourceConvertor}}"/>
         </GroupBox>

@@ -123,7 +123,7 @@ DWORD WINAPI SecondaryThreadProc(LPVOID lpParam)
     int idx = (int)(INT_PTR)lpParam;
 
     TCHAR szText[64];
-    StringCchPrintf(szText, 64, TEXT("Secondary thread created by %s"), STUDENT_SURNAME);
+    StringCchPrintf(szText, 64, TEXT("Thread created by %s"), STUDENT_SURNAME);
 
     int x = MARQUEE_START_X;
     g_nMarqueeX[idx] = x;
@@ -136,8 +136,8 @@ DWORD WINAPI SecondaryThreadProc(LPVOID lpParam)
 
         RECT rc;
         GetClientRect(g_hMainWnd, &rc);
-        rc.top = (idx == 1) ? (MARQUEE_Y1 - 20) : (MARQUEE_Y2 - 20);
-        rc.bottom = (idx == 1) ? (MARQUEE_Y1 + 5) : (MARQUEE_Y2 + 5);
+        rc.top = (idx == 1) ? (MARQUEE_Y1 - 30) : (MARQUEE_Y2 - 30);
+        rc.bottom = (idx == 1) ? (MARQUEE_Y1 + 30) : (MARQUEE_Y2 + 30);
         InvalidateRect(g_hMainWnd, &rc, TRUE);
 
         Sleep(60);
@@ -188,7 +188,7 @@ void SuspendSecondaryThread(HWND hwnd, int idx)
     if (SuspendThread(hSecThread[idx]) == (DWORD)-1)
     {
         TCHAR msg[128];
-        StringCchPrintf(msg, 128, TEXT("SuspendThread failed. Error code: %lu"), GetLastError());
+        StringCchPrintf(msg, 128, TEXT("Suspend Thread failed. Error code: %lu"), GetLastError());
         MessageBox(hwnd, msg, TEXT("Error"), MB_OK | MB_ICONERROR);
     }
 }
@@ -452,7 +452,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
         HDC hdc = BeginPaint(hWnd, &ps);
 
         TCHAR szText[64];
-        StringCchPrintf(szText, 64, TEXT("Secondary thread created by %s"), STUDENT_SURNAME);
+        StringCchPrintf(szText, 64, TEXT("Thread created by %s"), STUDENT_SURNAME);
         int len = lstrlen(szText);
 
         SetBkMode(hdc, TRANSPARENT);

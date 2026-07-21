@@ -119,7 +119,7 @@
                 <StackPanel>
                     <Button Command="{Binding NewStudentCommand}">Добавить студента</Button>
                     <Button Command="{Binding EditStudentCommand}">Редактировать</Button>
-                    <Button>Удалить</Button>
+                    <Button Command="{Binding DeleteStudentCommand}">Удалить</Button>
                 </StackPanel>
                 
             </GroupBox>

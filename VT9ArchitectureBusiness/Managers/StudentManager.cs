@@ -11,7 +11,7 @@ namespace VT9ArchitectureBusiness.Managers
         {
         }
         #region basic CRUD operation
-        public bool DeleteStudents(int id)
+        public bool DeleteStudent(int id)
         {
             var result = studentRepository.Delete(id);
             if (!result) return false;

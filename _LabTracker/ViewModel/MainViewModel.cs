@@ -180,6 +180,7 @@ namespace _LabTracker.ViewModel
                     new TaskItem { Title = "#5 Графический редактор", Number = "VT5" },
                     new TaskItem { Title = "#6 Разработка многопоточных приложений с графическим интерфейсом", Number = "VT6" },
                     new TaskItem { Title = "#7 Работа с базой данных в подключенном стиле", Number = "VT7" },
+                    new TaskItem { Title = "#7 Работа с базой данных в подключенном стиле. Часть 2", Number = "VT72" },
                     new TaskItem { Title = "#8 Знакомство с технологией ADO.NET Entity Framework", Number = "VT8" },
                     new TaskItem { Title = "#9-10 Основы LINQ to Entities. Архитектура MVVM", Number = "VT9" },
                 },
@@ -217,6 +218,9 @@ namespace _LabTracker.ViewModel
                     new TaskItem { Title = "#5 Ресурсы Windows-приложений, создание и подключение ресурса меню", Number = "SP5" },
                     new TaskItem { Title = "#6 Обработка сообщений мыши и клавиатуры", Number = "SP61" },
                     new TaskItem { Title = "#6 Обработка сообщений мыши и клавиатуры. Дополнительное задание", Number = "SP62" },
+                    new TaskItem { Title = "#7 Графический вывод", Number = "SP7" },
+                    new TaskItem { Title = "#8 Управление процессами в Win32 API", Number = "SP8" },
+                    new TaskItem { Title = "#9 Управление потоками в Win32 API", Number = "SP9" },
                 },
                 Lectures = new()
                 {
@@ -231,6 +235,9 @@ namespace _LabTracker.ViewModel
                     new TaskItem { Title = "#3 Индивидуальное задание. Вариант 4.", Number = "SPZ3" },
                     new TaskItem { Title = "#4 Ресурсы Windows-приложений, создание и подключение ресурса меню", Number = "SPZ4" },
                     new TaskItem { Title = "#6 Обработка сообщений мыши и клавиатуры", Number = "SPZ6" },
+                    new TaskItem { Title = "#7 Графический вывод", Number = "SPZ7" },
+                    new TaskItem { Title = "#8 Управление процессами в Win32 API", Number = "SPZ8" },
+                    new TaskItem { Title = "#9 Управление потоками в Win32 API", Number = "SPZ9" },
                 },
                 Reports = new()
                 {
