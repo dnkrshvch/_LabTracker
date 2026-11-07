@@ -1,0 +1,6 @@
+   LIBRARY "TKP1_Server"
+   EXPORTS
+       DllGetClassObject   PRIVATE
+       DllCanUnloadNow     PRIVATE
+       DllRegisterServer   PRIVATE
+       DllUnregisterServer PRIVATE

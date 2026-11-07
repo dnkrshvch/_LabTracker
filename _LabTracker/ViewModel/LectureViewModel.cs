@@ -29,7 +29,7 @@ namespace _LabTracker.ViewModel
 
         public static string FindPdf(string lectureNumber)
         {
-            string projectPath = @"C:\Dev\LabTracker\_LabTracker\Data";
+            string projectPath = @"D:\Dev\LabTracker\_LabTracker\Data";
 
             if (!Directory.Exists(projectPath))
                 return null;

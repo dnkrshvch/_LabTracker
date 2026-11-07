@@ -8,8 +8,463 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
     <GenerateDocumentationFile>True</GenerateDocumentationFile>
-    <DocumentationFile>C:\Dev\_SharpLabTracker\_SharpLabTracker\_SharpLabTracker.xml</DocumentationFile>
+    <DocumentationFile>D:\Dev\LabTracker\_LabTracker\_LabTracker.xml</DocumentationFile>
   </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Data\AOSLab1_Интерфейс пользователя.pdf" />
+    <None Remove="Data\AOSLab2_Автоматизация.pdf" />
+    <None Remove="Data\AOSLab3_Управление системой.pdf" />
+    <None Remove="Data\AOSLab4_Организация данных.pdf" />
+    <None Remove="Data\AOSLec1_Диски.pdf" />
+    <None Remove="Data\AOSRep1_Интерфейс пользователя.pdf" />
+    <None Remove="Data\AOSRep2_Автоматизация.pdf" />
+    <None Remove="Data\AOSRep3_Управление системой.pdf" />
+    <None Remove="Data\AOSRep4_Организация данных.pdf" />
+    <None Remove="Data\AOSRep5_Многопоточность.pdf" />
+    <None Remove="Data\DBK1-10_Базы данных.pdf" />
+    <None Remove="Data\DBK3_Базовые команды SQL.pdf" />
+    <None Remove="Data\DBRep1_SQL Server - конструктор.pdf" />
+    <None Remove="Data\DBRep2_SQL Server - запросы.pdf" />
+    <None Remove="Data\DBRep3_MySQL - Создание БД.pdf" />
+    <None Remove="Data\DBRep4_MySQL - Простые запросы.pdf" />
+    <None Remove="Data\DBRep5_MySQL - Сложные запросы.pdf" />
+    <None Remove="Data\DBRep6_С#-Вывод данных из БД.pdf" />
+    <None Remove="Data\DBRep7_Добавление данных.pdf" />
+    <None Remove="Data\DBRep8_Индивидуальное задание.pdf" />
+    <None Remove="Data\DBZ1_SQL Server - конструктор.pdf" />
+    <None Remove="Data\DBZ2_SQL Server -  запросы.pdf" />
+    <None Remove="Data\DBZ3_MySQL - Создание БД.pdf" />
+    <None Remove="Data\DBZ4_MySQL - Простые запросы.pdf" />
+    <None Remove="Data\DBZ5_Сложные запросы.pdf" />
+    <None Remove="Data\DBZ6_Вывод данных из БД.pdf" />
+    <None Remove="Data\DBZ7_MySQL - Добавление данных.pdf" />
+    <None Remove="Data\DBZ8_MySQL - удаление и добавление данных.pdf" />
+    <None Remove="Data\DBZ9_Индивидуальное задание.pdf" />
+    <None Remove="Data\FA1K_Основы алгоритмизации.pdf" />
+    <None Remove="Data\FA2K_Базовые средства языка Си.pdf" />
+    <None Remove="Data\FA3K_Обзор операций и базовых конструкций.pdf" />
+    <None Remove="Data\FA4K_Операторы передачи управления.pdf" />
+    <None Remove="Data\FA5K_Функции и указатели.pdf" />
+    <None Remove="Data\FA6K_Символьные строки.pdf" />
+    <None Remove="Data\FA7K_Файлы.pdf" />
+    <None Remove="Data\FA8K_Типы данных.pdf" />
+    <None Remove="Data\FA9K_Динамические структуры данных.pdf" />
+    <None Remove="Data\FALab1_Разработка алгоритмов.pdf" />
+    <None Remove="Data\FALab2_Ветв. и разветв. алгоритмы.pdf" />
+    <None Remove="Data\FALab3_Циклические алгоритмы.pdf" />
+    <None Remove="Data\FALab4_Массивы и указатели.pdf" />
+    <None Remove="Data\FALab5_Многомерные массивы.pdf" />
+    <None Remove="Data\FALab6_Строки и функции.pdf" />
+    <None Remove="Data\FALab7_Функции.pdf" />
+    <None Remove="Data\FALab8_Структуры и файлы.pdf" />
+    <None Remove="Data\FALab9_Списки.pdf" />
+    <None Remove="Data\FARep1_Блок схемы.pdf" />
+    <None Remove="Data\FPK21_Сериализация.pdf" />
+    <None Remove="Data\FPRep7_Ведение документации.pdf" />
+    <None Remove="Data\FPZ1-8_Конструирование ПО на C#.pdf" />
+    <None Remove="Data\gost_19.701-90.pdf" />
+    <None Remove="Data\IDULec1_Юзабилити.pdf" />
+    <None Remove="Data\IDULec2_Память и внимание в контексте Юзабилити.pdf" />
+    <None Remove="Data\IDURep1_Паттерны в интерфейсах.pdf" />
+    <None Remove="Data\IDUZ1_Паттерны в интерфейсах.pdf" />
+    <None Remove="Data\KC1_switching arp console l2 security.pdf" />
+    <None Remove="Data\KC2_VLAN  0321.pdf" />
+    <None Remove="Data\KC3_NAT.pdf" />
+    <None Remove="Data\PR1_Идеология.pdf" />
+    <None Remove="Data\PR2_Охрана труда.pdf" />
+    <None Remove="Data\SPZ1_WIN приложения.pdf" />
+    <None Remove="Data\SPZ2_Обработка сообщений.pdf" />
+    <None Remove="Data\SPZ3_Задание. Вариант 4.pdf" />
+    <None Remove="Data\SPZ4_Ресурсы Windows-приложений.pdf" />
+    <None Remove="Data\SPZ6_Обработка сообщений клавиатуры.pdf" />
+    <None Remove="Data\SPZ7_Графический вывод.pdf" />
+    <None Remove="Data\SPZ8_Управление процессами в Win32 API.pdf" />
+    <None Remove="Data\SPZ9_Управление потоками в Win32 API.pdf" />
+    <None Remove="Data\TKP1_Разработка простого сервера.pdf" />
+    <None Remove="Data\TKP2_Обеспечение само-регистрации.pdf" />
+    <None Remove="Data\TKPLec10_Клиенты.pdf" />
+    <None Remove="Data\TKPLec11_Методы и свойства.pdf" />
+    <None Remove="Data\TKPLec12_Отладка.pdf" />
+    <None Remove="Data\TKPLec1_Комп-тОриентПрог.pdf" />
+    <None Remove="Data\TKPLec2_Принципы.pdf" />
+    <None Remove="Data\TKPLec3_Интерфейс.pdf" />
+    <None Remove="Data\TKPLec4_Query.pdf" />
+    <None Remove="Data\TKPLec5_СисПоддержка.pdf" />
+    <None Remove="Data\TKPLec6_Создание.pdf" />
+    <None Remove="Data\TKPLec7_Марш_IDL.pdf" />
+    <None Remove="Data\TKPLec8_ДиспИнт_ПозднееСвяз.pdf" />
+    <None Remove="Data\TKPLec9_ATL.pdf" />
+    <None Remove="Data\TKPM1_Основы COM учебник.pdf" />
+    <None Remove="Data\TKPRep1_Разработка простого сервера.pdf" />
+    <None Remove="Data\TKPRep2_Обеспечение само-регистрации.pdf" />
+    <None Remove="Data\TKPZ1_Разработка простого сервера.pdf" />
+    <None Remove="Data\TKPZ2_Обеспечение само-регистрации.pdf" />
+    <None Remove="Data\TPODop1_Классификация_тестирования.pdf" />
+    <None Remove="Data\TPOLec1_Тестирование и его связь с ЖЦПО.pdf" />
+    <None Remove="Data\TPORep1_Составление плана процесса тестирования.pdf" />
+    <None Remove="Data\TPORep2_Разработка и оформление тестового сценария.pdf" />
+    <None Remove="Data\TPORep3_Оформление документации по результатам тестирования.pdf" />
+    <None Remove="Data\TPORep4_Белый ящик.pdf" />
+    <None Remove="Data\TPORep5_Проведение тестирования производительности.pdf" />
+    <None Remove="Data\TPOZ1_Составление тест-плана.pdf" />
+    <None Remove="Data\TPOZ2_Разработка и оформление тестового сценария.pdf" />
+    <None Remove="Data\TPOZ3_Докуметация по результатам тестирования.pdf" />
+    <None Remove="Data\TPOZ4_Белый ящик.pdf" />
+    <None Remove="Data\TPOZ5_Тестирование производительности.pdf" />
+    <None Remove="Data\TPPO1_Методичка ТППО_общ_042025.pdf" />
+    <None Remove="Data\TSIS1_Логические и структурные основы цифровых устройств.pdf" />
+    <None Remove="Data\TSIS2_Основы компьютерной техники.pdf" />
+    <None Remove="Data\URPO1_Итоговая задача.pdf" />
+    <None Remove="Data\VTZ1_Основы разметки.pdf" />
+    <None Remove="Data\VTZ2_Эл.управления.pdf" />
+    <None Remove="Data\VTZ3_Валидация.pdf" />
+    <None Remove="Data\VTZ4_Пользовательские эл.упр..pdf" />
+    <None Remove="Data\VTZ5_меню, команды и диалоговые окна.pdf" />
+    <None Remove="Data\VTZ6_Многопоточные приложения.pdf" />
+    <None Remove="Data\VTZ7_Работа с БД.pdf" />
+    <None Remove="Data\VTZ8_ADO.NET Entity Framework.pdf" />
+    <None Remove="Data\VTZ9_Основы LINQ to Entities. MVVM.pdf" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Data\AOSLab1_Интерфейс пользователя.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\AOSLab2_Автоматизация.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\AOSLab3_Управление системой.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\AOSLab4_Организация данных.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\AOSLec1_Диски.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\AOSRep1_Интерфейс пользователя.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\AOSRep2_Автоматизация.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\AOSRep3_Управление системой.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\AOSRep4_Организация данных.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\AOSRep5_Многопоточность.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\DBK1-10_Базы данных.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\DBK3_Базовые команды SQL.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\DBRep1_SQL Server - конструктор.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\DBRep2_SQL Server - запросы.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\DBRep3_MySQL - Создание БД.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\DBRep4_MySQL - Простые запросы.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\DBRep5_MySQL - Сложные запросы.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\DBRep6_С#-Вывод данных из БД.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\DBRep7_Добавление данных.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\DBRep8_Индивидуальное задание.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\DBZ1_SQL Server - конструктор.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\DBZ2_SQL Server -  запросы.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\DBZ3_MySQL - Создание БД.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\DBZ4_MySQL - Простые запросы.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\DBZ5_Сложные запросы.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\DBZ6_Вывод данных из БД.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\DBZ7_MySQL - Добавление данных.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\DBZ8_MySQL - удаление и добавление данных.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\DBZ9_Индивидуальное задание.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\FA1K_Основы алгоритмизации.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\FA2K_Базовые средства языка Си.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\FA3K_Обзор операций и базовых конструкций.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\FA4K_Операторы передачи управления.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\FA5K_Функции и указатели.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\FA6K_Символьные строки.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\FA7K_Файлы.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\FA8K_Типы данных.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\FA9K_Динамические структуры данных.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\FALab1_Разработка алгоритмов.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\FALab2_Ветв. и разветв. алгоритмы.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\FALab3_Циклические алгоритмы.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\FALab4_Массивы и указатели.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\FALab5_Многомерные массивы.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\FALab6_Строки и функции.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\FALab7_Функции.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\FALab8_Структуры и файлы.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\FALab9_Списки.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\FA1-8K_Основное.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\FARep1_Блок схемы.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\FPK21_Сериализация.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\FPRep7_Ведение документации.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\FPZ1-8_Конструирование ПО на C#.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\gost_19.701-90.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\IDULec1_Юзабилити.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\IDULec2_Память и внимание в контексте Юзабилити.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\IDURep1_Паттерны в интерфейсах.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\IDUZ1_Паттерны в интерфейсах.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\KC1_switching arp console l2 security.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\KC2_VLAN  0321.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\KC3_NAT.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\PR1_Идеология.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\PR2_Охрана труда.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\SPZ1_WIN приложения.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\SPZ2_Обработка сообщений.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\SPZ3_Задание. Вариант 4.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\SPZ4_Ресурсы Windows-приложений.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\SPZ6_Обработка сообщений клавиатуры.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\SPZ7_Графический вывод.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\SPZ8_Управление процессами в Win32 API.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\SPZ9_Управление потоками в Win32 API.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\TKPLec10_Клиенты.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\TKPLec11_Методы и свойства.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\TKPLec12_Отладка.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\TKPLec1_Комп-тОриентПрог.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\TKPLec2_Принципы.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\TKPLec3_Интерфейс.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\TKPLec4_Query.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\TKPLec5_СисПоддержка.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\TKPLec6_Создание.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\TKPLec7_Марш_IDL.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\TKPLec8_ДиспИнт_ПозднееСвяз.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\TKPLec9_ATL.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\TKPM1_Основы COM учебник.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\TKPRep1_Разработка простого сервера.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\TKPRep2_Обеспечение само-регистрации.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\TKPZ1_Разработка простого сервера.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\TKPZ2_Обеспечение само-регистрации.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\TPODop1_Классификация_тестирования.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\TPOLec1_Тестирование и его связь с ЖЦПО.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\TPORep1_Составление плана процесса тестирования.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\TPORep2_Разработка и оформление тестового сценария.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\TPORep3_Оформление документации по результатам тестирования.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\TPORep4_Белый ящик.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\TPORep5_Проведение тестирования производительности.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\TPOZ1_Составление тест-плана.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\TPOZ2_Разработка и оформление тестового сценария.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\TPOZ3_Докуметация по результатам тестирования.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\TPOZ4_Белый ящик.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\TPOZ5_Тестирование производительности.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\TPPO1_Методичка ТППО_общ_042025.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\TSIS1_Логические и структурные основы цифровых устройств.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\TSIS2_Основы компьютерной техники.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\URPO1_Итоговая задача.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\VTZ1_Основы разметки.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\VTZ2_Эл.управления.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\VTZ3_Валидация.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\VTZ4_Пользовательские эл.упр..pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\VTZ5_меню, команды и диалоговые окна.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\VTZ6_Многопоточные приложения.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\VTZ7_Работа с БД.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\VTZ8_ADO.NET Entity Framework.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\VTZ9_Основы LINQ to Entities. MVVM.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="DocX" Version="5.0.0" />

@@ -14,7 +14,8 @@ namespace _LabTracker.ViewModel
         {
             new DisciplineItem
             {
-                Name = "Алгоритмизация C/C++",
+                //первый семестр
+                Name = "1 Алгоритмизация C/C++",
                 Teacher = "Полубок Владислав Анатольевич",
                 Labs = new()
                 {
@@ -30,13 +31,21 @@ namespace _LabTracker.ViewModel
                 },
                 Lectures = new()
                 {
-                    new TaskItem { Title = "Основное из лекций 1-8", Number = "FALec1-8" },
+                    new TaskItem { Title = "#1 Основы алгоритмизации", Number = "FA1K" },
+                    new TaskItem { Title = "#2 Базовые средства языка Си", Number = "FA2K" },
+                    new TaskItem { Title = "#3 Обзор операций и базовых структур", Number = "FA3K" },
+                    new TaskItem { Title = "#4 Операции передачи управления", Number = "FA4K" },
+                    new TaskItem { Title = "#5 Функции и указатели", Number = "FA5K" },
+                    new TaskItem { Title = "#6 Символьные строки", Number = "FA6K" },
+                    new TaskItem { Title = "#7 Файлы", Number = "FA7K" },
+                    new TaskItem { Title = "#8 Типы данных определяемые программистом", Number = "FA8K" },
+                    new TaskItem { Title = "#9 Динамические структуры данных", Number = "FA9K" },
                     new TaskItem { Title = "ГОСТ ИСО 5807-85", Number = "FA" },
                 },
                 Konspects = new()
                 {
-                    new TaskItem { Title = "#2 Линейные и разветвляющиеся алгоритмы", Number = "FAK2" },
-                    new TaskItem { Title = "#3 Циклические алгоритмы", Number = "FAK3" },
+                    new TaskItem { Title = "Основное из лекций 1-8", Number = "FA1-8K" },
+
                 },
                 LabTasks = new()
                 {
@@ -57,17 +66,13 @@ namespace _LabTracker.ViewModel
             },
             new DisciplineItem
             {
-                Name = "Архитектура операционных систем",
+                Name = "1 Архитектура операционных систем",
                 Teacher = "Горбачев Дмитрий Владимирович",
                 Labs = new()
                 {},
                 Lectures = new()
                 {
                     new TaskItem { Title = "Доп. материал - Диски", Number = "AOSLec1" },
-                },
-                Konspects = new()
-                {
-
                 },
                 LabTasks = new()
                 {
@@ -85,9 +90,10 @@ namespace _LabTracker.ViewModel
                     new TaskItem { Title = "#5 Организация многопоточности и управление памятью в Windows", Number = "AOSRep5" },
                 },
             },
+            // второй семестр
             new DisciplineItem
             {
-                Name = "Основы C#",
+                Name = "2 Основы программирования на языке C#",
                 Teacher = "Станкевич Сергей Николаевич",
                 Labs = new()
                 {
@@ -97,7 +103,7 @@ namespace _LabTracker.ViewModel
                 },
                 Lectures = new()
                 {
-                    new TaskItem { Title = "Основы", Number = "" },
+
                 },
                 Konspects = new()
                 {
@@ -115,7 +121,7 @@ namespace _LabTracker.ViewModel
             },
             new DisciplineItem
             {
-                Name = "Конструирование ПО на C#",
+                Name = "2 Конструирование ПО на C#",
                 Teacher = "Станкевич Сергей Николаевич --- Дополнительные задания",
                 Labs = new()
                 {
@@ -126,10 +132,6 @@ namespace _LabTracker.ViewModel
                     new TaskItem { Title = "#25 Локализация и интернационализация", Number = "FP5" },
                     new TaskItem { Title = "#26 Обработка текста и регулярные выражения", Number = "FP6" },
                     new TaskItem { Title = "#28 Разработка Unit-тестов", Number = "FP8" },
-                },
-                Lectures = new()
-                {
-
                 },
                 Konspects = new()
                 {
@@ -146,31 +148,45 @@ namespace _LabTracker.ViewModel
             },
             new DisciplineItem
             {
-                Name = "Основы проектирования баз данных",
+                Name = "2 Основы проектирования баз данных",
                 Teacher = "Голда Ольга Алексеевна",
                 Labs = new()
                 {
-                    new TaskItem { Title = "#1 Создание WIN API приложений с графическим интерфейсом", Number = "DB6" },
-                },
-                Lectures = new()
-                {
-
+                    new TaskItem { Title = "#6 Взаимодействие С# и MySqlю Вывод данных", Number = "DB6" },
                 },
                 Konspects = new()
                 {
+                    new TaskItem { Title = "Основное по лекциям 1-10", Number = "DBK1-10" },
                     new TaskItem { Title = "#3 Базовые команды SQL", Number = "DBK3" },
                 },
                 LabTasks = new()
                 {
+                    new TaskItem { Title = "#1 SQL Server - конструктор", Number = "DBZ1" },
+                    new TaskItem { Title = "#2 SQL Server -  запросы", Number = "DBZ2" },
+                    new TaskItem { Title = "#3 MySQL - Создание БД", Number = "DBZ3" },
+                    new TaskItem { Title = "#4 MySQL - Простые запросы", Number = "DBZ4" },
+                    new TaskItem { Title = "#5 MySQL - Сложные запросы", Number = "DBZ5" },
+                    new TaskItem { Title = "#6 Взаимодействие С# и MySqlю Вывод данных", Number = "DBZ6" },
+                    new TaskItem { Title = "#7 MySQL - Добавление данных", Number = "DBZ7" },
+                    new TaskItem { Title = "#8 MySQL - удаление и добавление данных", Number = "DBZ8" },
+                    new TaskItem { Title = "#9 Индивидуальное задание", Number = "DBZ9" },
                 },
                 Reports = new()
                 {
-
+                    new TaskItem { Title = "#1 SQL Server - конструктор", Number = "DBRep1" },
+                    new TaskItem { Title = "#1 SQL Server - запросы", Number = "DBRep2" },
+                    new TaskItem { Title = "#3 MySQL - Создание БД", Number = "DBRep3" },
+                    new TaskItem { Title = "#4 MySQL - Простые запросы", Number = "DBRep4" },
+                    new TaskItem { Title = "#5 MySQL - Сложные запросы", Number = "DBRep5" },
+                    new TaskItem { Title = "#6 С#-Вывод данных из БД", Number = "DBRep6" },
+                    new TaskItem { Title = "#7-8 Добавление данных", Number = "DBRep7" },
+                    new TaskItem { Title = "#9 Индивидуальное задание", Number = "DBRep8" },
                 },
             },
+            // третий семестр
             new DisciplineItem
             {
-                Name = "Основы визуального програмирования на C#",
+                Name = "3 Средства визуального програмирования на C#",
                 Teacher = "Желакович Ирина Миролюбовна",
                 Labs = new()
                 {
@@ -183,14 +199,6 @@ namespace _LabTracker.ViewModel
                     new TaskItem { Title = "#7 Работа с базой данных в подключенном стиле. Часть 2", Number = "VT72" },
                     new TaskItem { Title = "#8 Знакомство с технологией ADO.NET Entity Framework", Number = "VT8" },
                     new TaskItem { Title = "#9-10 Основы LINQ to Entities. Архитектура MVVM", Number = "VT9" },
-                },
-                Lectures = new()
-                {
-                    new TaskItem { Title = "Основы компоновки", Number = "" },
-                },
-                Konspects = new()
-                {
-
                 },
                 LabTasks = new()
                 {
@@ -207,7 +215,7 @@ namespace _LabTracker.ViewModel
             },
             new DisciplineItem
             {
-                Name = "Системное программирование",
+                Name = "3 Системное программирование",
                 Teacher = "Базылев Евгений Николаевич",
                 Labs = new()
                 {
@@ -221,17 +229,12 @@ namespace _LabTracker.ViewModel
                     new TaskItem { Title = "#7 Графический вывод", Number = "SP7" },
                     new TaskItem { Title = "#8 Управление процессами в Win32 API", Number = "SP8" },
                     new TaskItem { Title = "#9 Управление потоками в Win32 API", Number = "SP9" },
-                },
-                Lectures = new()
-                {
-
-                },
-                Konspects = new()
-                {
-
+                    new TaskItem { Title = "#10 Управление потоками в Win32 API", Number = "SP10" },
                 },
                 LabTasks = new()
                 {
+                    new TaskItem { Title = "#1 Создание WIN приложения", Number = "SPZ1" },
+                    new TaskItem { Title = "#2 Обработка сообщений", Number = "SPZ2" },
                     new TaskItem { Title = "#3 Индивидуальное задание. Вариант 4.", Number = "SPZ3" },
                     new TaskItem { Title = "#4 Ресурсы Windows-приложений, создание и подключение ресурса меню", Number = "SPZ4" },
                     new TaskItem { Title = "#6 Обработка сообщений мыши и клавиатуры", Number = "SPZ6" },
@@ -239,11 +242,139 @@ namespace _LabTracker.ViewModel
                     new TaskItem { Title = "#8 Управление процессами в Win32 API", Number = "SPZ8" },
                     new TaskItem { Title = "#9 Управление потоками в Win32 API", Number = "SPZ9" },
                 },
+            },
+            // четвертый семестр
+             new DisciplineItem
+             {
+                Name = "4 Тестирование программного обеспечения",
+                Teacher = "Ханько Андрей Викторович",
+                Lectures = new()
+                {
+                    new TaskItem{Title="#1 Тестирование и его связь с жизненным циклом программного обеспечения", Number="TPOLec1"},
+                    new TaskItem{Title="#1 Классификация тестирования", Number="TPODop2"},
+                },
+                LabTasks = new()
+                {
+                    new TaskItem{Title="#1 Составление плана процесса тестирования", Number="TPOZ1"},
+                    new TaskItem{Title="#2 Разработка и оформление тестового сценария", Number="TPOZ2"},
+                    new TaskItem{Title="#3 Оформление документации по результатам тестирования", Number="TPOZ3"},
+                    new TaskItem{Title="#4 Тестирование приложения методом Белого Ящика", Number="TPOZ4"},
+                    new TaskItem{Title="#5 Проведение тестированиия производительности", Number="TPOZ5"},
+                },
                 Reports = new()
                 {
-
+                    new TaskItem{Title="#1 Составление плана процесса тестирования", Number="TPORep1"},
+                    new TaskItem{Title="#2 Разработка и оформление тестового сценария", Number="TPORep2"},
+                    new TaskItem{Title="#3 Оформление документации по результатам тестирования", Number="TPORep3"},
+                    new TaskItem{Title="#4 Тестирование приложения методом Белого Ящика", Number="TPORep4"},
+                    new TaskItem{Title="#5 Проведение тестированиия производительности", Number="TPORep5"},
                 },
-            },
+             },
+             new DisciplineItem
+             {
+                  Name = "4 Технология компонентного программирования",
+                  Teacher = "Москалев Александр Анатольевич",
+                  Labs = new()
+                  {
+                       new TaskItem { Title = "#1-2 Создание простого сервера и обеспечение само-регистрации", Number = "TKP1_Client" },
+                  },
+                  Lectures = new()
+                  {
+                       new TaskItem { Title = "Основы COM. Дейл Роджерсон", Number = "TKPM1" },
+                       new TaskItem { Title = "#1 Основы понятия COM", Number = "TKPLec1" },
+                       new TaskItem { Title = "#2 Принципы COM", Number = "TKPLec2" },
+                       new TaskItem { Title = "#3 Интерфейсы", Number = "TKPLec3" },
+                       new TaskItem { Title = "#4 Запрос интерфейса и время жизни компонентов", Number = "TKPLec4" },
+                       new TaskItem { Title = "#5 Системная программная поддержка КОМ", Number = "TKPLec5" },
+                       new TaskItem { Title = "#6 Создание компонентов. Фабрика класса", Number = "TKPLec6" },
+                       new TaskItem { Title = "#7 Виды сервисов. Маршалинг. Язык описания интерфейсов", Number = "TKPLec7" },
+                       new TaskItem { Title = "#8 Автоматизация. Диспетчерские и дуальные интерфейсы", Number = "TKPLec8" },
+                       new TaskItem { Title = "#9 Библиотека активных шаблонов", Number = "TKPLec9" },
+                       new TaskItem { Title = "#10 Разраборка клиентов автоматизации на различных языках", Number = "TKPLec10" },
+                       new TaskItem { Title = "#11 Динамический интерфейс. Методы и свойства", Number = "TKPLec11" },
+                       new TaskItem { Title = "#12 Обработка ошибок и отладка в COM", Number = "TKPLec12" },
+                  },
+                  Konspects = new()
+                  { },
+                  LabTasks = new()
+                  {
+                      new TaskItem { Title = "#1 Создание простого сервера и клиента COM средствами C++", Number = "TKPZ1" },
+                      new TaskItem { Title = "#2 Обеспечение само-регистрации COM-компонента в реестре", Number = "TKPZ2" },
+                  },
+                  Reports = new()
+                  {
+                      new TaskItem { Title = "#1 Создание простого сервера и клиента COM средствами C++", Number = "TKPRep1" },
+                      new TaskItem { Title = "#2 Обеспечение само-регистрации COM-компонента в реестре", Number = "TKPRep2" },
+                  },
+             },
+             new DisciplineItem
+             {
+                   Name = "4 Веб-программирование",
+                   Teacher = "Гламадзин И.И.",
+                   Labs = new()
+                   {
+
+                   },
+                   Lectures = new()
+                   {
+
+                   },
+                   Konspects = new()
+                   {
+
+                   },
+                   LabTasks = new()
+                   {
+
+                   },
+                   Reports = new()
+                   {
+
+                   },
+             },
+             new DisciplineItem
+             {
+                    Name = "4 Информационный дизайн и юзабилити",
+                    Teacher = "Кошман Виктория",
+                    Lectures = new()
+                    {
+                        new TaskItem { Title = "#1 Юзабили. Введение", Number = "IDULec1" },
+                        new TaskItem { Title = "#2 Память и внимание в контексте Юзабилити", Number = "IDULec2" },
+                    },
+                    LabTasks = new()
+                    {
+                        new TaskItem { Title = "#1 Паттерны в интерфейсах", Number = "IDUZ1" },
+                    },
+                    Reports = new()
+                    {
+                        new TaskItem { Title = "#1 Паттерны в интерфейсах", Number = "IDURep1" },
+                    },
+             },
+             // прочее
+             new DisciplineItem
+             {
+                    Name = "5 Дипломная, курсовая и прочие работы",
+                    Teacher = "",
+                    Lectures = new()
+                    {
+                        new TaskItem { Title = "#1 Технические средства ИС. Логические и структурные основы цифровых устройств", Number = "TSIS1" },
+                        new TaskItem { Title = "#2 Технические средства ИС. Основы компьютерной техники", Number = "TSIS2" },
+
+                    },
+                    LabTasks = new()
+                    {
+                        new TaskItem { Title = "#1 Компьютерные сети. Switching arp console l2 security", Number = "KC1" },
+                        new TaskItem { Title = "#2 Компьютерные сети. VLAN 0321", Number = "KC2" },
+                        new TaskItem { Title = "#3 Компьютерные сети. NAT", Number = "KC3" },
+                    },
+                    Reports = new()
+                    {
+                        new TaskItem { Title = "#1 Идеология. Основные виды идеологии", Number = "PR1" },
+                        new TaskItem { Title = "#2 Управление разработкой ПО. Трудовой договор", Number = "URPO1" },
+                        new TaskItem { Title = "#2 Охрана труда. Трудовой договор", Number = "PR2" },
+
+                    },
+             },
         };
 
         public DisciplineItem SelectedDiscipline

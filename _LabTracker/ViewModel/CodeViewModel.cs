@@ -52,7 +52,7 @@ namespace _LabTracker.ViewModel
         {
             try
             {
-                string projectPath = @"C:\Dev\LabTracker\_LabTracker\Data";
+                string projectPath = @"D:\Dev\LabTracker\_LabTracker\Data";
 
                 if (!Directory.Exists(projectPath))
                     return $"// Папка не найдена: {projectPath}";
@@ -79,7 +79,7 @@ namespace _LabTracker.ViewModel
         {
             try
             {
-                string exeFolder = @"C:\Dev\LabTracker";
+                string exeFolder = @"D:\Dev\LabTracker";
 
                 // Ищем exe, имя которого точно совпадает с taskNumber
                 var exeFile = Directory
