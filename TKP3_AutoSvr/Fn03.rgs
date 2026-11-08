@@ -1,0 +1,26 @@
+HKCR
+{
+	TKP3_AutoSvr.CoFn03.1 = s 'Fn03 class'
+	{
+		CLSID = s '{95865da5-5f10-4939-bfff-afd3b5bddcad}'
+	}
+	TKP3_AutoSvr.CoFn03 = s 'Fn03 class'
+	{		
+		CurVer = s 'TKP3_AutoSvr.CoFn03.1'
+	}
+	NoRemove CLSID
+	{
+		ForceRemove {95865da5-5f10-4939-bfff-afd3b5bddcad} = s 'Fn03 class'
+		{
+			ProgID = s 'TKP3_AutoSvr.CoFn03.1'
+			VersionIndependentProgID = s 'TKP3_AutoSvr.CoFn03'
+			ForceRemove Programmable
+			InprocServer32 = s '%MODULE%'
+			{
+				val ThreadingModel = s 'Apartment'
+			}
+			TypeLib = s '{c6b55cf8-18dd-4f7a-941c-7d73249dede2}'
+			Version = s '1.0'
+		}
+	}
+}

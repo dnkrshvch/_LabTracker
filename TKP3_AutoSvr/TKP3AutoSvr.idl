@@ -1,0 +1,61 @@
+// TKP3_AutoSvr.idl : IDL source for TKP3_AutoSvr
+//
+
+// This file will be processed by the MIDL tool to
+// produce the type library (TKP3AutoSvr.tlb) and marshalling code.
+
+import "oaidl.idl";
+import "ocidl.idl";
+
+[
+	object,
+	uuid(13173b7a-7354-4ef3-87ea-64388236ff2f),
+	dual,
+	nonextensible,
+	pointer_default(unique)
+]
+interface IMyMath : IDispatch
+{
+	[id(1), helpstring("method Add")] HRESULT Add([in] LONG op1, [in] LONG op2, [out, retval] LONG* pResult);
+	[id(2), helpstring("method Subtract")] HRESULT Subtract([in] LONG op1, [in] LONG op2, [out, retval] LONG* pResult);
+	[id(3), helpstring("method Multiply")] HRESULT Multiply([in] LONG op1, [in] LONG op2, [out, retval] LONG* pResult);
+	[id(4), helpstring("method Divide")] HRESULT Divide([in] LONG op1, [in] LONG op2, [out, retval] LONG* pResult);
+};
+[
+	object,
+	uuid(cb34f25e-a1e9-4dab-bf62-a40f720cf969),
+	dual,
+	nonextensible,
+	pointer_default(unique)
+]
+interface IFn03 : IDispatch
+{
+	[id(1), helpstring("method Fun31")] HRESULT Fun31([in] DOUBLE a, [in] DOUBLE b, [out, retval] LONG* pResult);
+	[id(2), helpstring("method Fun32")] HRESULT Fun32([in] LONG a, [in] LONG b, [in] LONG c, [out, retval] FLOAT* pResult);
+	[id(3), helpstring("method Fun33")] HRESULT Fun33([in] LONG nIn, [out, retval] LONG* pOut);
+};
+[
+	uuid(c6b55cf8-18dd-4f7a-941c-7d73249dede2),
+	version(1.0),
+]
+library TKP3AutoSvrLib
+{
+	importlib("stdole2.tlb");
+	[
+		uuid(c0f03c98-8f35-4f3a-b3eb-1d622f6e92e1)
+	]
+	coclass CoMyMath
+	{
+		[default] interface IMyMath;
+	};
+	[
+		uuid(95865da5-5f10-4939-bfff-afd3b5bddcad)
+	]
+	coclass CoFn03
+	{
+		[default] interface IFn03;
+	};
+};
+
+import "shobjidl.idl";
+import "shobjidl.idl";

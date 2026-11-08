@@ -276,7 +276,10 @@ namespace _LabTracker.ViewModel
                   Teacher = "Москалев Александр Анатольевич",
                   Labs = new()
                   {
-                       new TaskItem { Title = "#1-2 Создание простого сервера и обеспечение само-регистрации", Number = "TKP1_Client" },
+                       new TaskItem { Title = "#1-2 Создание простого сервера и обеспечение само-регистрации", Number = "TKP1" },
+                       new TaskItem { Title = "#3 Реализация проекта сервера на ATL. Visual Basic", Number = "TKP3VB" },
+                       new TaskItem { Title = "#3 Реализация проекта сервера на ATL. C++", Number = "TKP3Cpp" },
+                       new TaskItem { Title = "#3 Реализация проекта сервера на ATL. C#", Number = "TKP3CSharp" },
                   },
                   Lectures = new()
                   {
@@ -300,6 +303,7 @@ namespace _LabTracker.ViewModel
                   {
                       new TaskItem { Title = "#1 Создание простого сервера и клиента COM средствами C++", Number = "TKPZ1" },
                       new TaskItem { Title = "#2 Обеспечение само-регистрации COM-компонента в реестре", Number = "TKPZ2" },
+                      new TaskItem { Title = "#3 Реализация проекта сервера автоматизации на ATL", Number = "TKPZ3" },
                   },
                   Reports = new()
                   {

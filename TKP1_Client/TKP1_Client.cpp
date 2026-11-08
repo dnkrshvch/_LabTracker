@@ -4,9 +4,10 @@
 #include <io.h>
 #include <fcntl.h>
 #include <initguid.h>
+#include <conio.h>
 #include "IMATH.h"
 
-int main()
+int run()
 {
 	_setmode(_fileno(stdout), _O_U16TEXT);
 
@@ -121,4 +122,12 @@ int main()
 	wprintf(L"Shutting down COM\n");
 	CoUninitialize();
 	return 0;
+}
+
+int main()
+{
+	int rc = run();
+	wprintf(L"\nPress any key to exit...\n");
+	_getwch();
+	return rc;
 }

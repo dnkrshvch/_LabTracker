@@ -1,0 +1,26 @@
+HKCR
+{
+	TKP3_AutoSvr.CoMyMath.1 = s 'CoMyMath Class'
+	{
+		CLSID = s '{c0f03c98-8f35-4f3a-b3eb-1d622f6e92e1}'
+	}
+	TKP3_AutoSvr.CoMyMath = s 'CoMyMath Class'
+	{		
+		CurVer = s 'TKP3_AutoSvr.CoMyMath.1'
+	}
+	NoRemove CLSID
+	{
+		ForceRemove {c0f03c98-8f35-4f3a-b3eb-1d622f6e92e1} = s 'CoMyMath Class'
+		{
+			ProgID = s 'TKP3_AutoSvr.CoMyMath.1'
+			VersionIndependentProgID = s 'TKP3_AutoSvr.CoMyMath'
+			ForceRemove Programmable
+			InprocServer32 = s '%MODULE%'
+			{
+				val ThreadingModel = s 'Apartment'
+			}
+			TypeLib = s '{c6b55cf8-18dd-4f7a-941c-7d73249dede2}'
+			Version = s '1.0'
+		}
+	}
+}
