@@ -1,0 +1,10 @@
+{
+  "version": "3.0",
+  "defaultProvider": "jsdelivr",
+  "libraries": [
+    {
+      "library": "@mdi/font@7.4.47",
+      "destination": "wwwroot/lib/mdi/"
+    }
+  ]
+}
