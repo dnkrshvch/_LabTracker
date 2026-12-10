@@ -1,14 +1,8 @@
-//{{NO_DEPENDENCIES}}
-// Microsoft Visual C++ generated include file.
-// Used by TKP3_AutoSvr.rc
-//
 #define IDS_PROJNAME                    100
 #define IDR_TKP3AUTOSVR                 101
 #define IDR_MYMATH                      106
 #define IDR_FN03                        107
 
-// Next default values for new objects
-// 
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        201

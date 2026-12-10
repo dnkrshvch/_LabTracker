@@ -1,5 +1,3 @@
-// dllmain.h : Declaration of module class.
-
 class CTKP3AutoSvrModule : public ATL::CAtlDllModuleT< CTKP3AutoSvrModule >
 {
 public :

@@ -15,7 +15,7 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="TKP3_ClientCpp.cpp">
+    <ClCompile Include="TKP4Cpp_Calendar.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

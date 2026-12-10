@@ -1,0 +1,48 @@
+import "oaidl.idl";
+import "ocidl.idl";
+#include "olectl.h"
+
+[
+	object,
+	uuid(BE77C7DA-1ACB-40FA-B7E1-EEFBD959A87C),
+	dual,
+	nonextensible,
+	pointer_default(unique)
+]
+interface IPolyCtl : IDispatch
+{
+	[propput, bindable, requestedit, id(DISPID_FILLCOLOR)]
+	HRESULT FillColor([in]OLE_COLOR clr);
+	[propget, bindable, requestedit, id(DISPID_FILLCOLOR)]
+	HRESULT FillColor([out,retval]OLE_COLOR* pclr);
+	[propget, id(1), helpstring("property Sides")] HRESULT Sides([out, retval] SHORT* pVal);
+	[propput, id(1), helpstring("property Sides")] HRESULT Sides([in] SHORT newVal);
+};
+[
+	uuid(F580F6F4-C508-45A1-857E-2E5C1EDF7A80),
+	version(1.0),
+]
+library TKP5PolygonLib
+{
+	importlib("stdole2.tlb");
+	[
+		uuid(ABA221E4-01C6-412D-8984-26ECC60F23EC)
+	]
+	dispinterface _IPolyCtlEvents
+	{
+		properties:
+		methods:
+			[id(1), helpstring("method ClickIn")] void ClickIn([in] LONG x, [in] LONG y);
+			[id(2), helpstring("method ClickOut")] void ClickOut([in] LONG x, [in] LONG y);
+	};
+	[
+		uuid(970D0BE1-8623-4A72-8805-EA9CFF2EDE23),
+		control,
+		helpstring("PolyCtl Class")
+	]
+	coclass PolyCtl
+	{
+		[default] interface IPolyCtl;
+		[default, source] dispinterface _IPolyCtlEvents;
+	};
+};

@@ -1,9 +1,3 @@
-// TKP3_AutoSvr.idl : IDL source for TKP3_AutoSvr
-//
-
-// This file will be processed by the MIDL tool to
-// produce the type library (TKP3AutoSvr.tlb) and marshalling code.
-
 import "oaidl.idl";
 import "ocidl.idl";
 

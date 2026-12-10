@@ -1,6 +1,4 @@
-﻿using System.Text.Json.Serialization;
-
-namespace Web1_Laboratornaya.Domain.Entities
+﻿namespace Web1_Laboratornaya.Domain.Entities
 {
     public class Dish
     {
@@ -15,7 +13,6 @@ namespace Web1_Laboratornaya.Domain.Entities
         /// группа блюд (например, супы, напитки и т.д.)
         /// </summary>
         public int CategoryId { get; set; }
-        [JsonIgnore]
         public Category? Category { get; set; }
     }
 }

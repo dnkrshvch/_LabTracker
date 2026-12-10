@@ -7,7 +7,9 @@ namespace Web1_Laboratornaya.Controllers
     public class ProductController(ICategoryService categoryService,
                                    IProductService productService) : Controller
     {
-        public async Task<IActionResult> Index(string? category)
+        [Route("Catalog")]
+        [Route("Catalog/{category}")]
+        public async Task<IActionResult> Index(string? category, int pageNo = 1)
         {
             // получить список категорий
             var categoriesResponse = await categoryService.GetCategoryListAsync();
@@ -22,10 +24,10 @@ namespace Web1_Laboratornaya.Controllers
                 : categoriesResponse.Data.FirstOrDefault(c => c.NormalizedName == category)?.Name;
             ViewData["currentCategory"] = currentCategory;
 
-            var productResponse = await productService.GetProductListAsync(category);
+            var productResponse = await productService.GetProductListAsync(category, pageNo);
             if (!productResponse.Success)
                 ViewData["Error"] = productResponse.ErrorMessage;
-            return View(productResponse.Data.Items);
+            return View(productResponse.Data);
         }
     }
 }

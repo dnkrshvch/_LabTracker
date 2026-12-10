@@ -1,0 +1,11 @@
+HKCR
+{
+	NoRemove AppID
+	{
+		'%APPID%' = s 'TKP5_Polygon'
+		'TKP5_Polygon.DLL'
+		{
+			val AppID = s '%APPID%'
+		}
+	}
+}

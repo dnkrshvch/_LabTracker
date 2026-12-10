@@ -1,5 +1,3 @@
-// dllmain.cpp : Implementation of DllMain.
-
 #include "pch.h"
 #include "framework.h"
 #include "resource.h"
@@ -8,7 +6,6 @@
 
 CTKP3AutoSvrModule _AtlModule;
 
-// DLL Entry Point
 extern "C" BOOL WINAPI DllMain(HINSTANCE hInstance, DWORD dwReason, LPVOID lpReserved)
 {
 	hInstance;

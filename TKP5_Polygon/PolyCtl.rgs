@@ -1,0 +1,32 @@
+HKCR
+{
+	TKP5_Polygon.PolyCtl.1 = s 'PolyCtl Class'
+	{
+		CLSID = s '{970D0BE1-8623-4A72-8805-EA9CFF2EDE23}'
+	}
+	TKP5_Polygon.PolyCtl = s 'PolyCtl Class'
+	{
+		CLSID = s '{970D0BE1-8623-4A72-8805-EA9CFF2EDE23}'
+		CurVer = s 'TKP5_Polygon.PolyCtl.1'
+	}
+	NoRemove CLSID
+	{
+		ForceRemove {970D0BE1-8623-4A72-8805-EA9CFF2EDE23} = s 'PolyCtl Class'
+		{
+			ProgID = s 'TKP5_Polygon.PolyCtl.1'
+			VersionIndependentProgID = s 'TKP5_Polygon.PolyCtl'
+			ForceRemove Programmable
+			InprocServer32 = s '%MODULE%'
+			{
+				val ThreadingModel = s 'Apartment'
+			}
+			ForceRemove Control
+			MiscStatus = s '0'
+			{
+				'1' = s '131473'
+			}
+			TypeLib = s '{F580F6F4-C508-45A1-857E-2E5C1EDF7A80}'
+			Version = s '1.0'
+		}
+	}
+}

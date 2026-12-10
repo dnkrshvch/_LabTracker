@@ -1,0 +1,29 @@
+<HTML>
+<HEAD>
+<TITLE>PolyCtl diagnostic page</TITLE>
+</HEAD>
+<BODY>
+
+<OBJECT ID="PolyCtl" CLASSID="CLSID:970D0BE1-8623-4A72-8805-EA9CFF2EDE23" WIDTH="300" HEIGHT="300">
+</OBJECT>
+
+<P>
+<INPUT TYPE="button" VALUE="Sides = 5" onclick="PolyCtl.Sides = 5;">
+<INPUT TYPE="button" VALUE="Sides + 1" onclick="PolyCtl.Sides = PolyCtl.Sides + 1;">
+<INPUT TYPE="button" VALUE="Show Sides" onclick="document.getElementById('out').innerHTML = 'Sides = ' + PolyCtl.Sides;">
+<SPAN ID="out"></SPAN>
+</P>
+<DIV ID="log">Events: </DIV>
+
+<SCRIPT LANGUAGE="JavaScript" FOR="PolyCtl" EVENT="ClickIn(x, y)">
+  document.getElementById('log').innerHTML += ' ClickIn(' + x + ',' + y + ')';
+  PolyCtl.Sides = PolyCtl.Sides + 1;
+</SCRIPT>
+
+<SCRIPT LANGUAGE="JavaScript" FOR="PolyCtl" EVENT="ClickOut(x, y)">
+  document.getElementById('log').innerHTML += ' ClickOut(' + x + ',' + y + ')';
+  PolyCtl.Sides = PolyCtl.Sides - 1;
+</SCRIPT>
+
+</BODY>
+</HTML>

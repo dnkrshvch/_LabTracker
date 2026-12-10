@@ -1,4 +1,5 @@
-﻿Public Class Form1
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
+Public Class Form1
     Const ITERATIONS = 500000
 
     Private Sub Bt_Late_Click(ByVal sender As System.Object,

@@ -1,0 +1,6 @@
+@Web1_Laboratornaya.API_HostAddress = http://localhost:5130
+
+GET {{Web1_Laboratornaya.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
