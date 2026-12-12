@@ -1,4 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Web1_Laboratornaya.Domain.Models;
+using Web1_Laboratornaya.Extensions;
 
 namespace Web1_Laboratornaya.ViewComponents
 {
@@ -6,7 +8,8 @@ namespace Web1_Laboratornaya.ViewComponents
     {
         public IViewComponentResult Invoke()
         {
-            return View();
+            var cart = HttpContext.Session.Get<Cart>("cart");
+            return View(cart);
         }
     }
 }

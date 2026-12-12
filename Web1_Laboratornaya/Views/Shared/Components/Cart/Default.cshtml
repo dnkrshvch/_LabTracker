@@ -1,3 +1,7 @@
-﻿<a asp-controller="cart" asp-action="index" class="navbar-text ms-auto">
-    00,0 руб <i class="mdi mdi-cart"></i> (0)
+﻿@using Web1_Laboratornaya.Domain.Models
+@model Cart
+
+<a asp-action="Index" asp-controller="Cart" class="navbar-text ms-auto">
+    @Model.TotalCalories калорий <i class="mdi mdi-cart"></i>
+    (@Model.Count)
 </a>
